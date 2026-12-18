@@ -6,9 +6,9 @@
 
 /* ── Base ──────────────────────────────────────────────────────────────────── */
 :root {
-  --bg: #05060d;
+  --bg: #050816;
   --teal: #2ee6c5;
-  --violet: #a879ff;
+  --violet: #915eff;
   --line: rgba(255, 255, 255, 0.08);
   color-scheme: dark;
 }
@@ -24,7 +24,7 @@ body {
 }
 
 ::selection {
-  background: rgba(46, 230, 197, 0.3);
+  background: rgba(145, 94, 255, 0.35);
   color: #fff;
 }
 
@@ -50,7 +50,7 @@ body {
   }
 
   .glass {
-    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+    background: rgba(21, 16, 48, 0.62);
     border: 1px solid var(--line);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -60,7 +60,7 @@ body {
     @apply glass rounded-2xl transition-all duration-300;
   }
   .card-hover:hover {
-    border-color: rgba(46, 230, 197, 0.35);
+    border-color: rgba(145, 94, 255, 0.45);
     transform: translateY(-3px);
     box-shadow: 0 24px 60px -28px rgba(46, 230, 197, 0.35);
   }
@@ -75,13 +75,12 @@ body {
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-[14px] font-semibold transition-all duration-200;
   }
   .btn-primary {
-    @apply btn text-[#04110e];
-    background: linear-gradient(90deg, var(--teal), #7dd3fc 55%, var(--violet));
-    background-size: 200% 100%;
+    @apply btn text-white;
+    background: var(--violet);
   }
   .btn-primary:hover {
-    background-position: 100% 0;
-    box-shadow: 0 10px 40px -10px rgba(46, 230, 197, 0.6);
+    background: #a47bff;
+    box-shadow: 0 10px 40px -12px rgba(145, 94, 255, 0.7);
   }
   .btn-ghost {
     @apply btn text-white;
@@ -110,7 +109,7 @@ body {
 
 /* ── Utilities ─────────────────────────────────────────────────────────────── */
 .gradient-text {
-  background: linear-gradient(90deg, var(--teal) 0%, #7dd3fc 45%, var(--violet) 100%);
+  background: linear-gradient(90deg, var(--teal) 0%, #bf61ff 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
