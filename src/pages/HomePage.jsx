@@ -10,7 +10,7 @@ import ContactCTA from "../components/sections/ContactCTA";
 import { projects, certifications, achievements } from "../constants";
 
 // Projects shown on the home page, in this order. Edit the names to change them.
-const FEATURED = ["AI-Powered Code Suggester in IDEs", "SmartSnow", "NLTA — Multilingual Browser Extension"];
+const FEATURED = ["Multi-Agent RAG Platform for Support Operations", "Agent Flight Recorder", "SmartSnow"];
 
 const featured = FEATURED.map((n) => projects.find((p) => p.name === n)).filter(Boolean);
 
@@ -19,8 +19,8 @@ const HomePage = () => (
   <>
       <SEO
         title="Litheesh Velakaturi Rambabu — AI & ML Engineer | Portfolio"
-        description="AI & ML Engineer specialising in LLMs, computer vision, RAG pipelines, LangChain, FastAPI, and AWS. Masters student in Artificial Intelligence at University at Buffalo (SUNY). Open to full-time, freelance, and research roles."
-        keywords="Litheesh Velakaturi, AI ML Engineer, machine learning engineer, LLM developer, LangChain, computer vision, RAG pipeline, FastAPI, AWS SageMaker, Python developer, Buffalo NY, AI portfolio"
+        description="AI & ML Engineer specialising in LLM agents, RAG, time-series forecasting, computer vision, FastAPI, and AWS. Masters student in Artificial Intelligence at University at Buffalo (SUNY). Open to full-time, freelance, and research roles."
+        keywords="Litheesh Velakaturi, AI ML Engineer, machine learning engineer, LLM developer, LangChain, computer vision, RAG pipeline, FastAPI, LangGraph, XGBoost, time-series forecasting, Python developer, New York, AI portfolio"
         canonical="https://litheesh.dev"
         name="Litheesh Velakaturi Rambabu"
         type="website"
@@ -31,12 +31,12 @@ const HomePage = () => (
           "url": "https://litheesh.dev",
           "image": "https://litheesh.dev/og-image.png",
           "jobTitle": "AI & ML Engineer",
-          "description": "AI & ML Engineer specialising in LLMs, computer vision, RAG pipelines, and scalable REST APIs. Masters student in AI at University at Buffalo.",
+          "description": "AI & ML Engineer specialising in LLM agents, RAG, forecasting, computer vision, and production ML APIs. Masters student in AI at University at Buffalo.",
           "email": "vrlitheesh2002@gmail.com",
           "telephone": "+17163689971",
           "address": {
             "@type": "PostalAddress",
-            "addressLocality": "Buffalo",
+            "addressLocality": "New York",
             "addressRegion": "NY",
             "addressCountry": "US"
           },
@@ -55,7 +55,7 @@ const HomePage = () => (
           "knowsAbout": ["Artificial Intelligence", "Machine Learning", "LLMs", "Computer Vision", "Python", "TensorFlow", "PyTorch", "LangChain", "React", "AWS"],
           "sameAs": [
             "https://linkedin.com/in/litheesh-rambabu",
-            "https://github.com/litheesh"
+            "https://github.com/litheesh-v-rambabu"
           ]
         }}
       />

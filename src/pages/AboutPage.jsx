@@ -10,8 +10,8 @@ const AboutPage = () => (
   <>
       <SEO
         title="About Litheesh Velakaturi — AI & ML Engineer"
-        description="Litheesh Velakaturi Rambabu is an AI & ML Engineer and Masters student in Artificial Intelligence at the University at Buffalo (SUNY). Experienced in LLM deployment, computer vision, semantic search, RAG pipelines, and REST APIs using Python, TensorFlow, LangChain, FastAPI, YOLOv8, React, AWS, and Docker."
-        keywords="Litheesh Velakaturi about, AI ML engineer bio, University at Buffalo AI, Masters artificial intelligence, LLM engineer, computer vision engineer, LangChain developer, YOLOv8, FastAPI developer, Python engineer Buffalo NY"
+        description="Litheesh Velakaturi Rambabu is an AI & ML Engineer and Masters student in Artificial Intelligence at the University at Buffalo (SUNY). Experienced in time-series forecasting, LLM agents, RAG, computer vision, semantic search, and production ML APIs using Python, PyTorch, XGBoost, LangGraph, FastAPI, AWS, and Docker."
+        keywords="Litheesh Velakaturi about, AI ML engineer bio, University at Buffalo AI, Masters artificial intelligence, LLM engineer, computer vision engineer, LangChain developer, YOLOv8, FastAPI developer, Python engineer New York"
         canonical="https://litheesh.dev/about"
         name="Litheesh Velakaturi Rambabu"
         type="profile"
