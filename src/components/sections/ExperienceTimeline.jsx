@@ -17,14 +17,21 @@ const Role = ({ exp, index, compact }) => {
         className="absolute left-0 top-1 grid h-9 w-9 place-items-center overflow-hidden rounded-xl border border-white/10 sm:h-11 sm:w-11"
         style={{ background: exp.iconBg || "#0b0d18" }}
       >
-        <img src={exp.icon} alt="" className="h-[70%] w-[70%] object-contain" loading="lazy" />
+        {exp.icon ? (
+          <img src={exp.icon} alt="" className="h-[70%] w-[70%] object-contain" loading="lazy" />
+        ) : (
+          <span className="font-display text-[13px] font-semibold text-teal">{exp.initials}</span>
+        )}
       </span>
 
       <div className="card card-hover p-5 sm:p-6">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
           <div>
             <h3 className="font-display text-[18px] font-semibold text-white sm:text-[20px]">{exp.title}</h3>
-            <p className="text-[14px] font-medium text-teal">{exp.company_name}</p>
+            <p className="text-[14px] font-medium text-teal">
+              {exp.company_name}
+              {exp.location && <span className="font-normal text-muted"> · {exp.location}</span>}
+            </p>
           </div>
           <p className="flex shrink-0 items-center gap-2 font-mono text-[12px] text-muted sm:pt-1">
             {isCurrent && <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-dot" />}
