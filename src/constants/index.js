@@ -108,13 +108,14 @@ export const focusAreas = [
   },
 ];
 
-// Top navigation. Certifications and achievements share one page now.
+// Top navigation, same pages as the original site.
 export const navLinks = [
   { path: "/", title: "Home" },
   { path: "/about", title: "About" },
   { path: "/experience", title: "Experience" },
   { path: "/projects", title: "Projects" },
-  { path: "/credentials", title: "Credentials" },
+  { path: "/certifications", title: "Certifications" },
+  { path: "/achievements", title: "Achievements" },
   { path: "/contact", title: "Contact" },
 ];
 
