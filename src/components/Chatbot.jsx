@@ -134,64 +134,106 @@ const intents = [
   /* ── Who / About ── */
   {
     tags: ["who is litheesh", "about litheesh", "tell me about", "introduce", "background", "summary", "overview", "who are", "about him", "litheesh velakaturi", "rambabu"],
-    response: `**Litheesh Velakaturi Rambabu** is an AI & ML Engineer based in **Buffalo, NY** 🚀\n\nHe's currently pursuing a **Masters in Artificial Intelligence** at the University at Buffalo (SUNY) and has 2+ years of professional experience building:\n\n• LLM-powered chatbots & intelligent systems\n• Computer vision pipelines (YOLOv8, OpenCV)\n• Scalable REST APIs & RAG pipelines\n• AI recommendation & semantic search engines\n\nPreviously worked at **Isahghan Minds**, **ESI Software**, and **Coincent.ai**, and also runs freelance web development projects.`,
+    response: `**Litheesh Velakaturi Rambabu** is an AI & ML Engineer based in **New York, NY** 🚀\n\nHe's finishing a **Master of Science in Engineering Science (Artificial Intelligence)** at the University at Buffalo (SUNY) and works across:\n\n• Time-series forecasting and gradient-boosted models\n• LLM agents, RAG and fine-tuning (LoRA/QLoRA)\n• Computer vision pipelines\n• Production ML APIs with Docker, CI/CD and monitoring\n\nHe's currently an **AI Engineering Intern at Origin Studios**, and previously worked at **Isahghan Minds** and **ESI Software**.`,
     chips: ["His experience", "His education", "His skills", "Contact him"],
   },
 
   /* ── Education ── */
   {
     tags: ["education", "study", "studying", "degree", "university", "college", "school", "buffalo", "ub", "suny", "vtu", "ksit", "bachelor", "master", "masters", "graduate", "academic", "qualification"],
-    response: `**Education** 🎓\n\n**Masters in Engineering Science (Artificial Intelligence)**\nUniversity at Buffalo (SUNY), Buffalo, NY\n2025 – Present\n\n**Bachelor of Engineering (AI & Machine Learning)**\nVisvesvaraya Technological University (KSIT)\nBangalore, India | 2020 – 2024`,
+    response: `**Education** 🎓\n\n**Master of Science in Engineering Science (Artificial Intelligence)**\nState University of New York at Buffalo, Buffalo, NY\nAug 2025 – Dec 2026\n\n**Bachelor of Engineering in Artificial Intelligence and Machine Learning**\nVisvesvaraya Technological University (KSIT)\nBangalore, India | Dec 2020 – Jun 2024`,
     chips: ["His experience", "His skills", "Contact him"],
   },
 
   /* ── Experience / Work ── */
   {
-    tags: ["experience", "work", "job", "career", "employment", "worked", "working", "company", "professional", "internship", "intern", "isahghan", "esi", "coincent", "freelance", "engineer", "position"],
-    response: `**Work Experience** 💼\n\n**Junior AI/ML Engineer — Isahghan Minds**\nApr 2024 – Aug 2025 · Bangalore\n• LLM-powered chatbots reducing manual intervention by 60–80%\n• AI semantic search improving accuracy by 55%\n• Computer vision pipelines with 70–80% detection accuracy\n• Fine-tuned LLMs + built scalable REST APIs\n\n**Software Engineer Intern — ESI Software**\nAug 2023 – Nov 2023 · Bangalore\n• Graph DB system improving data access by 40%\n• REST API validation across 10+ ML pipeline endpoints on AWS\n\n**Machine Learning Intern — Coincent.ai**\nApr 2023 – May 2023\n• Dog breed classifier: 90–95% accuracy (ResNet/EfficientNet)\n\n**Freelance Web Developer — Self-Employed**\nMar 2023 – Present\n• Production sites for e-commerce, healthcare & furniture clients`,
-    chips: ["His tech stack", "His projects", "Contact him"],
+    tags: ["experience", "work", "job", "career", "employment", "worked", "working", "company", "professional", "internship", "intern", "origin", "ganson", "isahghan", "esi", "coincent", "freelance", "engineer", "position"],
+    response: `**Work Experience** 💼\n\n**AI Engineering Intern — Origin Studios (via Ganson Street)**\nAug 2026 – Present · Remote\n• Song popularity forecasting over 100M+ records of music data\n• XGBoost led with 0.89 AUC for hits and 0.46 R² for popularity\n• Genre classification at 71.8% accuracy, mood at 0.87 AUC\n\n**Software AI Engineer — Isahghan Minds**\nDec 2023 – Aug 2025 · Bangalore\n• Computer vision inspection: 2 hours → 15 minutes at 70%+ accuracy\n• Semantic search improving content discovery 55% over keyword search\n• LLM chatbots on AWS cutting manual intervention 60%+\n\n**Software Engineer Intern — ESI Software**\nAug 2023 – Nov 2023 · Bangalore\n• Graph-database data layer improving data access for ML pipelines by 40%\n\n**Machine Learning Intern — Coincent.ai**\nApr 2023 – May 2023\n• Dog breed classifier: 90–95% accuracy (ResNet/EfficientNet)\n\n**Freelance Web Developer — Self-Employed**\nMar 2023 – Present\n• Production sites for e-commerce, healthcare & furniture clients`,
+    chips: ["Origin Studios work", "His projects", "Contact him"],
+  },
+
+  /* ── Origin Studios / forecasting ── */
+  {
+    tags: ["origin studios", "origin", "ganson", "music", "song", "popularity", "forecast", "forecasting", "time series", "time-series", "xgboost", "lightgbm", "catboost", "artist-blind"],
+    response: `**Origin Studios — AI Engineering Intern** 🎵\nAug 2026 – Present · Remote\n\n• Time-series models that forecast each song's popularity trend over the next **7 to 14 days**, from Python pipelines over **100M+ records**\n• An **artist-blind** approach that removes artist identity from training, so a strong song by an unknown artist isn't missed\n• Benchmarked XGBoost, LightGBM, CatBoost and Random Forest: **XGBoost led with 0.89 AUC** for hits and **0.46 R²** for popularity\n• Classified songs into 10 genres at **71.8% accuracy** and predicted mood at **0.87 AUC** from audio features alone\n• Top drivers of song success: genre, danceability, loudness, instrumentalness and energy`,
+    chips: ["His experience", "His skills", "His projects"],
   },
 
   /* ── Skills (general) ── */
   {
     tags: ["skills", "technologies", "tech", "stack", "language", "framework", "library", "tool", "expertise", "proficient", "knows", "capable", "programming", "coding", "technical"],
-    response: `**Technical Skills** ⚙️\n\n**Languages:** Python, Java, JavaScript, HTML, C/C++, R\n\n**ML / AI:** TensorFlow, PyTorch, Keras, scikit-learn, OpenCV, NumPy, Pandas, Matplotlib, Google BERT, Apache TVM\n\n**LLM & GenAI:** LangChain, OpenAI APIs, Hugging Face, LoRA, QLoRA, RAG Pipelines, Vector Embeddings, YOLOv8\n\n**Cloud & DevOps:** AWS, AWS SageMaker, Docker, FastAPI\n\n**Databases:** MySQL, Neo4j (Graph DB)\n\n**Web Dev:** React, Flutter, Angular, PHP, Tailwind CSS\n\n**Tools:** Git/GitHub, VS Code, PyCharm, Postman, Jupyter Notebook`,
-    chips: ["Python & ML", "LLM experience", "Web dev skills", "Contact him"],
+    response: `**Technical Skills** ⚙️\n\n**ML & Modeling:** XGBoost, LightGBM, CatBoost, Random Forest, PyTorch, TensorFlow, scikit-learn, time-series forecasting, computer vision, reinforcement learning (Stable-Baselines3, Gymnasium), statistical testing, model evaluation\n\n**LLMs & Agents:** LLM fine-tuning (LoRA/QLoRA), RAG, LangGraph/LangChain, Hugging Face, MCP, LLM-as-judge, re-ranking\n\n**Serving & Cloud:** FastAPI, REST APIs, Docker, AWS (EC2, S3, Lambda), GPU inference (CUDA), CI/CD, pytest, Linux\n\n**Data & Databases:** Pandas, NumPy, feature engineering, PostgreSQL, MongoDB, ChromaDB, FAISS, Pinecone\n\n**Languages:** Python, C++, SQL, Java, JavaScript`,
+    chips: ["Python & ML", "LLM experience", "His projects", "Contact him"],
   },
 
   /* ── Python / ML stack ── */
   {
-    tags: ["python", "pytorch", "tensorflow", "keras", "numpy", "pandas", "scikit", "matplotlib", "data science"],
-    response: `Litheesh is highly proficient in **Python** and its full ML/data ecosystem:\n\n**Deep Learning:** TensorFlow, PyTorch, Keras\n**Data Science:** NumPy, Pandas, Matplotlib, scikit-learn\n**Computer Vision:** OpenCV, YOLOv8\n**NLP / LLM:** LangChain, Hugging Face, BERT, RAG Pipelines\n**Deployment:** FastAPI, ONNX, TorchScript, AWS SageMaker\n\nUsed Python across all professional roles and personal projects.`,
+    tags: ["ml skills", "python", "pytorch", "tensorflow", "keras", "numpy", "pandas", "scikit", "matplotlib", "data science"],
+    response: `Litheesh works mainly in **Python** and its ML ecosystem:\n\n**Modeling:** PyTorch, TensorFlow, scikit-learn, XGBoost, LightGBM, CatBoost\n**Data:** Pandas, NumPy, SQL, feature engineering\n**LLMs:** LangGraph, LangChain, LlamaIndex, Hugging Face\n**Serving:** FastAPI, Flask, Docker, pytest, GitHub Actions\n\nHe uses Python across all his professional roles and projects.`,
     chips: ["LLM experience", "His projects", "His experience"],
   },
 
   /* ── LLM / GenAI ── */
   {
-    tags: ["llm", "large language model", "langchain", "openai", "gpt", "hugging face", "rag", "lora", "fine-tun", "generative", "genai", "chatbot ai", "nlp", "bert", "transformer", "vector", "embedding"],
-    response: `Litheesh has strong hands-on **LLM & GenAI** experience:\n\n• Fine-tuned **CodeLlama-7B** with LoRA/PEFT → **+28% accuracy**\n• Built **RAG pipelines** with vector embedding search systems\n• Deployed LLMs on **AWS SageMaker** (sub-250ms inference)\n• Used **LangChain + OpenAI APIs** for production chatbots at Isahghan Minds\n• Applied **4-bit quantization** to reduce GPU memory by 60%\n• BERT-powered multilingual extension serving **5K+ users**\n• QLoRA, Hugging Face, and domain-specific fine-tuning experience`,
-    chips: ["Code Suggester project", "NLTA project", "His experience"],
+    tags: ["llm experience", "llm skills", "nlp skills", "llm", "large language model", "langchain", "langgraph", "openai", "gpt", "hugging face", "rag", "lora", "qlora", "fine-tun", "generative", "genai", "chatbot ai", "nlp", "bert", "transformer", "vector", "embedding", "agent", "agents", "mcp"],
+    response: `Litheesh has hands-on **LLM, RAG & agent** experience:\n\n• **Multi-Agent RAG Platform** with LangGraph: precision@k **68% → 87%**, hallucinations **−48%**, inference cost **−93%**\n• **Agent Flight Recorder**: traces agent runs and turns failures into regression tests\n• **Enterprise GenAI RAG API**: hybrid BM25 + TF-IDF retrieval, PII redaction, OpenAI / Azure / Gemini\n• Fine-tuned open-weight LLMs with **LoRA/QLoRA** at Isahghan Minds\n• Deployed **LLM chatbots on AWS**, cutting manual intervention **60%+**\n• Built an **MCP server** with CI/CD and LLM-as-judge evaluation`,
+    chips: ["Multi-agent RAG platform", "Agent Flight Recorder", "His experience"],
   },
 
   /* ── Computer Vision ── */
   {
-    tags: ["computer vision", "opencv", "yolo", "yolov8", "image", "detection", "segmentation", "cnn", "visual", "object detection", "cv"],
-    response: `Litheesh has solid **Computer Vision** experience:\n\n• Built **YOLOv8** real-time pipelines at Isahghan Minds (70–80% accuracy)\n• **Brain tumor segmentation** using pixel-level CNN (**95%+ accuracy**)\n• **Dog breed classification** using ResNet/EfficientNet Transfer Learning (90–95%)\n• OpenCV preprocessing pipelines for MRI scans & production systems\n• Benchmarked CNN, KNN, and SVM architectures`,
-    chips: ["Brain Tumor project", "Dog Breed project", "His experience"],
+    tags: ["cv skills", "cv experience", "computer vision", "opencv", "yolo", "yolov8", "image", "detection", "segmentation", "cnn", "visual", "object detection", "cv", "inspection"],
+    response: `Litheesh has solid **Computer Vision** experience:\n\n• At Isahghan Minds, CV pipelines with real-time inference on production image streams replaced manual inspection, at **70%+ detection accuracy**, cutting inspection time from **2 hours to 15 minutes**\n• **Brain tumor segmentation** using a pixel-level CNN (**95%+ accuracy**)\n• **Dog breed classification** with ResNet/EfficientNet transfer learning (90–95%)`,
+    chips: ["Brain Tumor project", "His experience", "His skills"],
   },
 
   /* ── Cloud / DevOps ── */
   {
-    tags: ["aws", "cloud", "docker", "sagemaker", "deploy", "deployment", "devops", "ci/cd", "pipeline", "container", "production"],
-    response: `**Cloud & Deployment Skills** ☁️\n\n• **AWS SageMaker** — deployed LLMs for sub-250ms inference\n• **Docker** — containerized ML workflows at ESI Software\n• **FastAPI** — REST APIs for ML model serving\n• **CI/CD pipelines** with ONNX/TorchScript for automated retraining\n• Postman for REST API validation across 10+ endpoints on AWS`,
-    chips: ["Code Suggester project", "His experience", "His skills"],
+    tags: ["mlops skills", "aws", "cloud", "docker", "sagemaker", "deploy", "deployment", "devops", "ci/cd", "pipeline", "container", "production", "mlops", "drift", "monitoring", "serving"],
+    response: `**Serving & MLOps** ☁️\n\n• **AWS** (EC2, S3, Lambda) for LLM chatbots and ML services\n• **GPU inference (CUDA)** behind REST APIs, shipped via CI/CD\n• **ML Model Serving Pipeline**: versioned model registry, Flask + Docker + gunicorn, and drift monitoring with the Population Stability Index\n• **Multi-Agent RAG Platform**: 99.2% uptime at P95 latency under 1,800 ms, with circuit breakers and retries\n• pytest suites and GitHub Actions on every project`,
+    chips: ["Model serving pipeline", "His experience", "His skills"],
   },
 
   /* ── Projects (general) ── */
   {
     tags: ["project", "projects", "built", "portfolio", "work done", "what has he made", "show projects", "all projects"],
-    response: `**Litheesh's Projects** 🛠️\n\n**AI / ML:**\n• 🤖 AI Code Suggester — CodeLlama-7B, 250ms on AWS SageMaker\n• 🧠 Brain Tumor Segmentation — CNN pipeline, 95%+ accuracy\n• 🌐 NLTA Browser Extension — 50+ languages, 5K+ users\n• 🐕 Dog Breed Classifier — ResNet/EfficientNet, 90–95%\n• 🗳️ Blockchain e-Voting — Published in IARJSET (2024)\n\n**Web Development:**\n• 🛒 Anbu CocoMart — Live e-commerce (anbucocomart.in)\n• 🪑 KS Modular — Modular furniture business site\n• 🦷 AuSmile Dental — Healthcare site (Australia)\n• 🏢 Stavat Systems — Corporate website\n\nAsk me about any specific project for details!`,
-    chips: ["Code Suggester", "Brain Tumor project", "NLTA project", "Web projects"],
+    response: `**Litheesh's Projects** 🛠️\n\n**AI / ML:**\n• 🤝 Multi-Agent RAG Platform — LangGraph, precision@k 68% → 87%\n• 🛰️ Agent Flight Recorder — failure analysis & regression tests for LLM agents\n• 📚 Enterprise GenAI RAG API — hybrid search, multi-provider LLM layer\n• 📈 ML Model Serving Pipeline — training, deployment & drift monitoring\n• ❄️ SmartSnow — deep RL snow plow routing for Buffalo\n• 🤖 AI Code Suggester, 🧠 Brain Tumor Segmentation, 🌐 NLTA extension, 🗳️ Blockchain e-Voting\n\n**Web Development:**\n• 🛒 Anbu CocoMart, 🪑 KS Modular, 🦷 AuSmile Dental, 🏢 Stavat\n\nAsk me about any specific project for details!`,
+    chips: ["Multi-agent RAG platform", "Agent Flight Recorder", "SmartSnow", "Web projects"],
+  },
+
+  /* ── Multi-Agent RAG Platform ── */
+  {
+    tags: ["multi-agent", "multi agent", "support operations", "triage", "precision@k", "hallucination", "multi-agent rag"],
+    response: `**Multi-Agent RAG Platform for Support Operations** 🤝\n\n• Microservice platform (Python, FastAPI, Docker) where **LangGraph** orchestrates RAG, extraction and triage agents\n• Serves **30K+ requests/month** at **40%** higher throughput\n• Retrieval pipeline (Chroma/FAISS, re-ranking) plus a QLoRA classifier lifted precision@k from **68% to 87%**\n• Cut hallucinations **48%** and inference cost **93%** vs. direct LLM calls\n• MCP server and REST API with CI/CD, LLM-as-judge, circuit breakers and retries: **99.2% uptime** at P95 under 1,800 ms`,
+    chips: ["Agent Flight Recorder", "His LLM skills", "Other projects"],
+  },
+
+  /* ── Agent Flight Recorder ── */
+  {
+    tags: ["flight recorder", "agent flight", "observability", "regression", "tracing", "spans", "hdbscan", "umap", "mcnemar"],
+    response: `**Agent Flight Recorder** 🛰️\nFailure analysis and regression testing for LLM agents.\n\n• Records every LLM and tool call as structured spans in SQLite, tracing **about 700 runs across 120 tasks** via FastAPI\n• Finds failures with rule-based checks, LLM-as-judge scoring and embedding clustering (sentence-transformers, HDBSCAN, UMAP): **0.76 precision, 0.56 recall** on 100 labeled failures\n• Turns failed traces into test cases and compares agent versions with Wilson intervals and McNemar's test\n• A CI gate blocks releases when the pass rate drops by more than **7 points**`,
+    chips: ["Multi-agent RAG platform", "His LLM skills", "Other projects"],
+  },
+
+  /* ── Enterprise GenAI RAG API ── */
+  {
+    tags: ["enterprise", "rag api", "hybrid search", "bm25", "llamaindex", "pii", "guardrail", "gemini", "azure"],
+    response: `**Enterprise GenAI RAG API** 📚\n\n• RAG service (Python, FastAPI, Docker) with **hybrid retrieval** fusing TF-IDF cosine search and BM25, with cited sources and per-hit scores\n• LlamaIndex ingestion, token-aware chunking and grounded prompting\n• Provider-agnostic LLM layer for **OpenAI, Azure OpenAI and Google Gemini**, plus an offline provider for CI\n• Guardrails that **redact PII** before indexing or any provider call and reject prompt-injection attempts\n• Offline pytest suite (9 tests) and GitHub Actions CI`,
+    chips: ["Model serving pipeline", "His LLM skills", "Other projects"],
+  },
+
+  /* ── ML Model Serving Pipeline ── */
+  {
+    tags: ["model serving", "serving pipeline", "model registry", "flask", "gunicorn", "psi", "population stability", "support-ticket", "ticket"],
+    response: `**ML Model Serving Pipeline** 📈\nTraining, deployment and drift monitoring for support-ticket triage.\n\n• scikit-learn TF-IDF + logistic regression, stratified held-out evaluation and a **versioned model registry**, so the evaluated model is exactly the deployed one\n• Flask API (health, predict with per-class probabilities, metrics, metadata) in Docker with gunicorn\n• **Drift monitoring** with the Population Stability Index to flag when retraining is needed\n• Offline pytest suite (6 tests) and GitHub Actions CI`,
+    chips: ["Enterprise RAG API", "His MLOps skills", "Other projects"],
+  },
+
+  /* ── SmartSnow ── */
+  {
+    tags: ["smartsnow", "smart snow", "snow", "plow", "reinforcement", "rl", "ppo", "dqn", "a2c", "gymnasium", "stable-baselines", "osmnx"],
+    response: `**SmartSnow — Deep RL for Urban Snow Plow Routing** ❄️\n\n• Buffalo's road network (OSMnx: **5,191 nodes, 8,040 edges**) as a Gymnasium environment with NOAA-calibrated snowfall\n• State space cut **200×** (8,040D to 40D) with Louvain community clustering\n• A dense clearance-mode reward gave a **17× clearance gain**\n• PPO, A2C, DQN and MaskablePPO trained for **10M timesteps** on dual NVIDIA L40S GPUs\n• In high snowfall, DQN cleared **80%** of critical arterial roads vs. **0%** for a greedy baseline`,
+    chips: ["His ML skills", "Other projects", "Contact him"],
   },
 
   /* ── Code Suggester ── */
@@ -217,7 +259,7 @@ const intents = [
 
   /* ── Blockchain / e-Voting ── */
   {
-    tags: ["blockchain", "voting", "e-voting", "ethereum", "smart contract", "decentralized", "fraud", "election", "immutable"],
+    tags: ["blockchain project", "blockchain", "voting", "e-voting", "ethereum", "smart contract", "decentralized", "fraud", "election", "immutable"],
     response: `**Decentralized e-Voting System using Blockchain** 🗳️\n\nFraud-resistant voting combining blockchain + AI anomaly detection.\n\n• **Ethereum blockchain** for tamper-proof vote storage\n• **AI anomaly detection** to flag fraudulent voting patterns\n• Smart contracts enforce vote immutability\n• Cryptographic verification prevents double-voting\n\n📄 **Published in IARJSET** — Vol 11, Issue 5, 2024\n\n**Stack:** Blockchain, Python, AI, Smart Contracts`,
     chips: ["His publication", "Other AI projects", "Contact him"],
   },
@@ -246,14 +288,14 @@ const intents = [
   /* ── Contact ── */
   {
     tags: ["contact", "reach", "email", "phone", "linkedin", "hire", "connect", "get in touch", "message", "talk", "meet", "opportunity", "job", "position", "recruit", "hiring", "available for"],
-    response: `**Contact Litheesh** 📬\n\n📧 **Email:** vrlitheesh2002@gmail.com\n📧 **University:** litheesh@buffalo.edu\n📱 **Phone:** (716) 368-9971\n💼 **LinkedIn:** linkedin.com/in/litheesh-rambabu\n📍 **Location:** Buffalo, NY, USA\n\nHe's open to **full-time roles**, **research collaborations**, **freelance projects**, and **internships** in AI/ML and web engineering.\n\n⏱ Usually responds within 24 hours.`,
+    response: `**Contact Litheesh** 📬\n\n📧 **Email:** vrlitheesh2002@gmail.com\n📧 **University:** litheesh@buffalo.edu\n📱 **Phone:** (716) 368-9971\n💼 **LinkedIn:** linkedin.com/in/litheesh-rambabu\n📍 **Location:** New York, NY, USA\n\nHe's open to **full-time roles**, **research collaborations**, **freelance projects**, and **internships** in AI/ML and web engineering.\n\n⏱ Usually responds within 24 hours.`,
     chips: ["His skills", "His projects", "His experience"],
   },
 
   /* ── Location ── */
   {
     tags: ["location", "where", "city", "country", "based", "live", "buffalo", "new york", "india", "bangalore", "timezone"],
-    response: `**Location** 📍\n\nLitheesh is currently based in **Buffalo, NY, USA**, where he's pursuing his Masters in AI at the University at Buffalo.\n\nHe's originally from **Bangalore, India**, where he completed his Bachelor's in AI & ML (VTU / KSIT).\n\n**Timezone:** EST (UTC −5)`,
+    response: `**Location** 📍\n\nLitheesh is currently based in **New York, NY, USA**, and is finishing his Master's in AI at the University at Buffalo.\n\nHe's originally from **Bangalore, India**, where he completed his Bachelor's in AI & ML (VTU / KSIT).\n\n**Timezone:** EST (UTC −5)`,
     chips: ["His education", "Contact him"],
   },
 
@@ -301,7 +343,9 @@ function findResponse(input) {
   for (const intent of intents) {
     let score = 0;
     for (const tag of intent.tags) {
-      if (lower.includes(tag)) {
+      // Short tags ("hi", "ub", "cv") must be whole words, so "his" isn't read as a greeting.
+      const hit = tag.length <= 3 ? new RegExp(`\\b${tag}\\b`).test(lower) : lower.includes(tag);
+      if (hit) {
         score += tag.split(" ").length + 1; // longer phrase match = higher score
       }
     }
