@@ -51,14 +51,89 @@ import {
   logo
 } from "../assets";
 
+// ─── PROFILE ─────────────────────────────────────────────────────────────────
+// One place for the facts the hero, footer, command palette and SEO share.
+export const profile = {
+  name: "Litheesh Velakaturi Rambabu",
+  shortName: "Litheesh V R",
+  firstName: "Litheesh",
+  role: "AI & ML Engineer",
+  // Rotating words in the hero headline
+  roles: ["LLM & RAG systems", "computer vision pipelines", "production ML APIs", "agentic AI tools"],
+  tagline:
+    "I build LLM-powered systems, computer vision pipelines and scalable ML APIs that turn research into products people use.",
+  location: "Buffalo, NY",
+  availability: "Open to full-time AI / ML roles",
+  email: "vrlitheesh2002@gmail.com",
+  // Put the resume PDF in /public and set the path, e.g. "/Litheesh_Resume.pdf"
+  resumeUrl: null,
+  education: [
+    {
+      degree: "M.S. in Artificial Intelligence",
+      school: "University at Buffalo (SUNY)",
+      date: "",
+    },
+    {
+      degree: "B.E.",
+      school: "Visvesvaraya Technological University (KSIT)",
+      date: "",
+    },
+  ],
+};
+
+// Short bio shown on the home and About pages (one paragraph per entry).
+export const bio = [
+  "I'm an AI and machine learning engineer who builds practical, data-driven systems for real business needs. I work across the stack, from fine-tuning models to shipping the API and UI around them.",
+  "Most of my work sits where LLMs, computer vision and production engineering meet: LLM-powered chatbots and semantic search, RAG pipelines, real-time detection with YOLOv8, and ML services on AWS. I care about systems that scale, stay secure and show measurable impact.",
+];
+
+// "What I do" cards
+export const focusAreas = [
+  {
+    title: "LLMs & GenAI",
+    description: "RAG pipelines, fine-tuning (LoRA/PEFT), agents and chatbots built with LangChain and Hugging Face.",
+    icon: "spark",
+  },
+  {
+    title: "Applied ML & Vision",
+    description: "Computer vision, recommendation and reinforcement learning, from experiment to evaluated model.",
+    icon: "cpu",
+  },
+  {
+    title: "Production & Web",
+    description: "FastAPI services, Docker, AWS SageMaker, and full-stack web apps in React and PHP.",
+    icon: "code",
+  },
+];
+
+// Top navigation. Certifications and achievements share one page now.
 export const navLinks = [
   { path: "/", title: "Home" },
   { path: "/about", title: "About" },
   { path: "/experience", title: "Experience" },
   { path: "/projects", title: "Projects" },
-  { path: "/certifications", title: "Certifications" },
-  { path: "/achievements", title: "Achievements" },
+  { path: "/credentials", title: "Credentials" },
   { path: "/contact", title: "Contact" },
+];
+
+// Skills grouped for the new skills grid (shown as text chips, no 3D icons).
+export const skillGroups = [
+  {
+    title: "AI / ML",
+    items: ["PyTorch", "TensorFlow", "scikit-learn", "Hugging Face", "LoRA / PEFT", "Reinforcement Learning", "YOLOv8", "OpenCV"],
+  },
+  {
+    title: "LLM & GenAI",
+    items: ["LangChain", "RAG pipelines", "Vector search", "Prompt engineering", "Fine-tuning", "Vertex AI", "OCI GenAI"],
+  },
+  {
+    title: "Backend & MLOps",
+    items: ["Python", "FastAPI", "REST APIs", "Docker", "AWS SageMaker", "ONNX", "CI/CD", "Java"],
+  },
+  {
+    title: "Web & Data",
+    items: ["React", "TypeScript", "Tailwind CSS", "PHP", "MySQL", "MongoDB", "Graph DB", "Databricks"],
+  },
 ];
 
 const services = [

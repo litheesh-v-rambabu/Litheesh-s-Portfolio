@@ -1,14 +1,8 @@
-import React from 'react';
-import { Contact, StarsCanvas } from '../components';
-import SEO from '../components/SEO';
-import { styles } from '../styles';
+import SEO from "../components/SEO";
+import Contact from "../components/Contact";
 
-/**
- * CONTACT PAGE — Get in touch
- */
-const ContactPage = () => {
-  return (
-    <div className='pt-24 sm:pt-32 relative z-0'>
+const ContactPage = () => (
+  <>
       <SEO
         title="Contact Litheesh Velakaturi — Hire an AI & ML Engineer"
         description="Get in touch with Litheesh Velakaturi Rambabu — AI & ML Engineer based in Buffalo, NY. Open to full-time roles, research collaborations, freelance projects, and internships. Email: vrlitheesh2002@gmail.com | Phone: +1 (716) 368-9971 | LinkedIn: litheesh-rambabu"
@@ -37,14 +31,8 @@ const ContactPage = () => {
           }
         }}
       />
-
-      <div className={`${styles.padding} max-w-7xl mx-auto`}>
-        <Contact />
-      </div>
-
-      <StarsCanvas />
-    </div>
-  );
-};
+    <Contact />
+  </>
+);
 
 export default ContactPage;

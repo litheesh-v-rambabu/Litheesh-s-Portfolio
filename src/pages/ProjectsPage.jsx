@@ -1,10 +1,10 @@
-import React from 'react';
-import { AllProjects, StarsCanvas } from '../components';
-import SEO from '../components/SEO';
+import SEO from "../components/SEO";
+import PageHeader from "../components/sections/PageHeader";
+import ProjectExplorer from "../components/sections/ProjectExplorer";
+import ContactCTA from "../components/sections/ContactCTA";
 
-const ProjectsPage = () => {
-  return (
-    <div className='pt-24 relative z-0'>
+const ProjectsPage = () => (
+  <>
       <SEO
         title="Projects — Litheesh Velakaturi | AI, ML & Web Portfolio"
         description="Explore Litheesh Velakaturi's projects: AI Code Suggester (CodeLlama-7B on AWS SageMaker), Brain Tumor Segmentation CNN, NLTA multilingual browser extension (5K+ users), Dog Breed Classifier (ResNet/EfficientNet), Blockchain e-Voting (IARJSET 2024), and production web apps for e-commerce and healthcare."
@@ -13,10 +13,16 @@ const ProjectsPage = () => {
         name="Litheesh Velakaturi Rambabu"
         type="article"
       />
-      <AllProjects />
-      <StarsCanvas />
-    </div>
-  );
-};
+    <PageHeader
+      eyebrow="Projects"
+      title="Things I've built"
+      description="AI/ML systems and production web apps. Filter by type, search by tech, and open any card for details."
+    />
+    <section className="container-x">
+      <ProjectExplorer />
+    </section>
+    <ContactCTA />
+  </>
+);
 
 export default ProjectsPage;

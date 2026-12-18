@@ -1,142 +1,188 @@
-import React from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { styles } from "../styles";
+import { AnimatePresence, motion } from "framer-motion";
+
+import { profile, contacts, projects, certifications, achievements, experiences } from "../constants";
+import { useCommandPalette } from "./ui/CommandPalette";
+import { IconArrowRight, IconDownload, IconPin, IconCap, contactIcon } from "./ui/Icons";
+
+// Cycles through profile.roles with a soft slide.
+const RotatingRole = () => {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((v) => (v + 1) % profile.roles.length), 2600);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <span className="relative inline-flex h-[1.15em] overflow-hidden align-bottom">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={profile.roles[i]}
+          initial={{ y: "100%", opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: "-100%", opacity: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="gradient-text whitespace-nowrap"
+        >
+          {profile.roles[i]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+};
+
+const fade = (delay) => ({
+  initial: { opacity: 0, y: 18 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
+});
+
+const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
 const Hero = () => {
+  const { open } = useCommandPalette();
+  const socials = contacts.filter((c) => c.type === "link");
+
+  const stats = [
+    { value: `${new Date().getFullYear() - 2023}+`, label: "Years building ML & web" },
+    { value: `${projects.length}`, label: "Projects shipped" },
+    { value: `${experiences.length}`, label: "Roles across AI & software" },
+    { value: `${certifications.length + achievements.length}`, label: "Credentials & publications" },
+  ];
+
   return (
-    <section className="relative w-full min-h-screen mx-auto overflow-hidden">
-
-      {/* ── Main content ── */}
-      <div className={`w-full max-w-7xl mx-auto ${styles.paddingX} flex flex-col md:flex-row items-center justify-between gap-8 pt-20 pb-16 md:pt-24 md:pb-0 md:min-h-screen`}>
-
-        {/* ── Left: Text ── */}
-        <div className="flex-1 flex flex-col gap-4 z-10 w-full">
-
-          {/* Availability badge */}
-          <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="inline-flex w-fit items-center gap-2 px-3 py-1.5 rounded-full"
-            style={{ background: "transparent" }}
-          >
-            
+    <section className="relative pt-32 sm:pt-40" aria-label="Introduction">
+      <div className="container-x grid items-center gap-14 lg:grid-cols-[1.25fr_1fr]">
+        {/* Text */}
+        <div>
+          <motion.div {...fade(0.05)} className="chip w-fit border-emerald-400/20 text-emerald-300">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse-dot" />
+            {profile.availability}
           </motion.div>
 
-          {/* Name */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+          <motion.h1
+            {...fade(0.12)}
+            className="mt-6 font-display text-[44px] font-bold leading-[1.02] tracking-tight text-white xs:text-[54px] sm:text-[68px] lg:text-[76px]"
           >
-            <h1 className="text-white font-black leading-tight text-[38px] xs:text-[46px] sm:text-[58px] lg:text-[72px]">
-              Hi, I'm
-            </h1>
-            <h1
-              className="font-black leading-tight text-[38px] xs:text-[46px] sm:text-[58px] lg:text-[72px]"
-              style={{
-                background: "linear-gradient(90deg, #00cea8 0%, #bf61ff 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              Litheesh V R
-            </h1>
-          </motion.div>
-
-          {/* Role */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-[15px] sm:text-[18px] md:text-[20px] font-semibold leading-snug"
-            style={{ color: "#e2e8f0" }}
-          >
-            AI &amp; ML Engineer
-            <span className="text-secondary font-normal block xs:inline">
-              {" "}· University at Buffalo (SUNY)
+            Hi, I'm {profile.firstName}.
+            <span className="mt-2 block text-[26px] font-semibold leading-tight text-secondary xs:text-[30px] sm:text-[40px]">
+              I build <RotatingRole />
             </span>
+          </motion.h1>
+
+          <motion.p {...fade(0.2)} className="mt-6 max-w-xl text-[16px] leading-relaxed text-secondary sm:text-[18px]">
+            {profile.tagline}
           </motion.p>
 
-          {/* Tagline */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-secondary text-[13px] sm:text-[15px] max-w-md leading-[24px]"
-          >
-            Building LLM-powered systems, computer vision pipelines, and
-            scalable APIs that turn research into real products.
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="flex flex-wrap gap-3 mt-1"
-          >
-            <Link
-              to="/projects"
-              className="px-5 sm:px-7 py-2.5 sm:py-3 rounded-xl text-white font-semibold text-[13px] sm:text-[14px] flex items-center gap-2"
-              style={{ border: "1px solid rgba(255,255,255,0.18)", background: "rgba(255,255,255,0.04)" }}
-            >
-              View Projects
+          <motion.div {...fade(0.28)} className="mt-8 flex flex-wrap items-center gap-3">
+            <Link to="/projects" className="btn-primary h-12 px-6">
+              See my work <IconArrowRight width={16} height={16} />
             </Link>
-
-            <Link
-              to="/contact"
-              className="px-5 sm:px-7 py-2.5 sm:py-3 rounded-xl text-white font-semibold text-[13px] sm:text-[14px] flex items-center gap-2"
-              style={{ border: "1px solid rgba(255,255,255,0.18)", background: "rgba(255,255,255,0.04)" }}
-            >
-              Get in Touch
-            </Link>
+            {profile.resumeUrl ? (
+              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost h-12 px-6">
+                <IconDownload width={16} height={16} /> Resume
+              </a>
+            ) : (
+              <Link to="/contact" className="btn-ghost h-12 px-6">
+                Get in touch
+              </Link>
+            )}
+            <div className="ml-1 flex items-center gap-1">
+              {socials.map((s) => {
+                const Icon = contactIcon(s.name);
+                return (
+                  <a
+                    key={s.name}
+                    href={s.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.name}
+                    className="grid h-12 w-12 place-items-center rounded-xl text-secondary transition-colors hover:bg-white/5 hover:text-white"
+                  >
+                    <Icon width={20} height={20} />
+                  </a>
+                );
+              })}
+            </div>
           </motion.div>
+
+          <motion.button
+            {...fade(0.36)}
+            onClick={open}
+            className="mt-8 hidden items-center gap-2 text-[13px] text-muted transition-colors hover:text-secondary sm:flex"
+          >
+            Tip: press <span className="kbd">{isMac ? "⌘" : "Ctrl"}</span>
+            <span className="kbd">K</span> to jump to any project or page
+          </motion.button>
         </div>
 
-        {/* ── Right: Profile image ── */}
+        {/* Portrait card */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
+          initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
-          className="relative flex-shrink-0 z-10 flex items-center justify-center
-                     w-[200px] xs:w-[240px] sm:w-[300px] md:w-[380px] lg:w-[440px]
-                     mt-2 md:mt-0"
+          transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mx-auto w-full max-w-[380px]"
         >
-          {/* Glow */}
-          <div
-            className="absolute blur-[60px] sm:blur-[80px] opacity-25 w-[200px] h-[200px] sm:w-[280px] sm:h-[280px] rounded-full"
-            style={{ background: "radial-gradient(circle, #bf61ff 0%, #00cea8 100%)" }}
-          />
-          <img
-            src="/profile.png"
-            alt="Litheesh — AI & ML Engineer"
-            className="relative w-full object-contain drop-shadow-2xl"
-            style={{
-              maskImage: "radial-gradient(circle at 50% 42%, white 38%, rgba(255,255,255,0.85) 52%, rgba(255,255,255,0.3) 66%, transparent 78%)",
-              WebkitMaskImage: "radial-gradient(circle at 50% 42%, white 38%, rgba(255,255,255,0.85) 52%, rgba(255,255,255,0.3) 66%, transparent 78%)",
-            }}
-          />
+          <div className="absolute -inset-6 rounded-[40px] bg-gradient-to-br from-teal/30 via-sky-400/10 to-violet/30 blur-3xl" />
+          <div className="gradient-border relative overflow-hidden rounded-[32px] bg-surface">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(46,230,197,0.22),transparent_62%)]" />
+            <img
+              src="/profile.webp"
+              width="900"
+              height="1200"
+              alt={`${profile.name}, ${profile.role}`}
+              className="relative aspect-[3/4] w-full object-contain object-bottom"
+              loading="eager"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary via-primary/60 to-transparent" />
+            <div className="absolute inset-x-4 bottom-4 flex flex-col gap-2">
+              <p className="font-display text-[20px] font-semibold text-white">{profile.name}</p>
+              <p className="flex items-center gap-1.5 text-[13px] text-secondary">
+                <IconPin width={14} height={14} /> {profile.location}
+              </p>
+            </div>
+          </div>
+
+          {/* Floating cards */}
+          <motion.div
+            animate={{ y: [0, -8, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            className="glass absolute -left-4 top-10 hidden rounded-2xl px-3.5 py-2.5 shadow-card sm:block"
+          >
+            <p className="font-mono text-[10.5px] uppercase tracking-widest text-muted">Focus</p>
+            <p className="text-[13px] font-medium text-white">LLMs · RAG · Vision</p>
+          </motion.div>
+          {profile.education[0] && (
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              className="glass absolute -right-4 top-1/2 hidden max-w-[200px] items-center gap-2.5 rounded-2xl px-3.5 py-2.5 shadow-card sm:flex"
+            >
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-violet/15 text-violet">
+                <IconCap width={16} height={16} />
+              </span>
+              <span className="text-[12px] leading-snug text-secondary">
+                <span className="block font-medium text-white">{profile.education[0].degree}</span>
+                {profile.education[0].school}
+              </span>
+            </motion.div>
+          )}
         </motion.div>
       </div>
 
-      {/* ── Scroll indicator — hidden on mobile to save space ── */}
-      <div className="hidden sm:flex absolute bottom-8 w-full justify-center items-center z-10">
-        <a href="#about" aria-label="Scroll down">
-          <div
-            className="w-[28px] h-[50px] rounded-3xl flex justify-center items-start p-2"
-            style={{ border: "2px solid rgba(170,166,195,0.4)" }}
-          >
-            <motion.div
-              animate={{ y: [0, 16, 0] }}
-              transition={{ duration: 1.6, repeat: Infinity, repeatType: "loop" }}
-              className="w-2 h-2 rounded-full"
-              style={{ background: "#aaa6c3" }}
-            />
-          </div>
-        </a>
+      {/* Stats strip */}
+      <div className="container-x mt-20">
+        <motion.dl
+          {...fade(0.45)}
+          className="glass grid grid-cols-2 divide-white/[0.06] overflow-hidden rounded-2xl sm:grid-cols-4 sm:divide-x"
+        >
+          {stats.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse px-5 py-6 sm:px-7">
+              <dt className="text-[12.5px] text-secondary">{s.label}</dt>
+              <dd className="font-display text-[34px] font-bold text-white">{s.value}</dd>
+            </div>
+          ))}
+        </motion.dl>
       </div>
     </section>
   );
