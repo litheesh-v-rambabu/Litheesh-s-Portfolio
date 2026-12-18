@@ -21,15 +21,15 @@ const HomePage = () => (
         title="Litheesh Velakaturi Rambabu — AI & ML Engineer | Portfolio"
         description="AI & ML Engineer specialising in LLM agents, RAG, time-series forecasting, computer vision, FastAPI, and AWS. Masters student in Artificial Intelligence at University at Buffalo (SUNY). Open to full-time, freelance, and research roles."
         keywords="Litheesh Velakaturi, AI ML Engineer, machine learning engineer, LLM developer, LangChain, computer vision, RAG pipeline, FastAPI, LangGraph, XGBoost, time-series forecasting, Python developer, New York, AI portfolio"
-        canonical="https://litheesh.dev"
+        canonical="https://litheesh.com"
         name="Litheesh Velakaturi Rambabu"
         type="website"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Person",
           "name": "Litheesh Velakaturi Rambabu",
-          "url": "https://litheesh.dev",
-          "image": "https://litheesh.dev/og-image.png",
+          "url": "https://litheesh.com",
+          "image": "https://litheesh.com/og-image.png",
           "jobTitle": "AI & ML Engineer",
           "description": "AI & ML Engineer specialising in LLM agents, RAG, forecasting, computer vision, and production ML APIs. Masters student in AI at University at Buffalo.",
           "email": "vrlitheesh2002@gmail.com",

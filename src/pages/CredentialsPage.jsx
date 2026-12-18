@@ -13,7 +13,7 @@ const CredentialsPage = () => (
       title="Credentials — Certifications & Publications | Litheesh Velakaturi"
       description="Certifications, research publications and achievements of Litheesh Velakaturi Rambabu, AI & ML Engineer: Oracle OCI Generative AI Professional, IARJSET 2024 publication on blockchain e-voting, Databricks Lakehouse and more."
       keywords="Litheesh certifications, OCI Generative AI certified, IARJSET publication, blockchain e-voting research, Databricks Lakehouse, AI ML credentials"
-      canonical="https://litheesh.dev/credentials"
+      canonical="https://litheesh.com/credentials"
       name="Litheesh Velakaturi Rambabu"
       type="article"
       jsonLd={{
@@ -30,7 +30,7 @@ const CredentialsPage = () => (
         },
         "datePublished": "2024",
         "description": "A secure e-voting architecture using Ethereum blockchain combined with AI-based anomaly detection to prevent electoral fraud.",
-        "url": "https://litheesh.dev/achievements"
+        "url": "https://litheesh.com/credentials"
       }}
     />
     <PageHeader
