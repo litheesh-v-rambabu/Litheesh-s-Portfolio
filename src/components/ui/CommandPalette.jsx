@@ -12,7 +12,7 @@ import {
 const PaletteContext = createContext({ open: () => {} });
 export const useCommandPalette = () => useContext(PaletteContext);
 
-const pageIcon = { Home: IconHome, About: IconUser, Experience: IconBriefcase, Projects: IconCode, Credentials: IconAward, Contact: IconMail };
+const pageIcon = { Home: IconHome, About: IconUser, Experience: IconBriefcase, Projects: IconCode, Certifications: IconAward, Achievements: IconAward, Contact: IconMail };
 
 // Builds the searchable list once from the site's data.
 const buildItems = () => {
@@ -33,8 +33,11 @@ const buildItems = () => {
   experiences.forEach((e) =>
     items.push({ group: "Experience", label: `${e.title}, ${e.company_name}`, hint: e.date, icon: IconBriefcase, action: { to: "/experience" } })
   );
-  [...certifications, ...achievements].forEach((c) =>
-    items.push({ group: "Credentials", label: c.title, hint: c.subtitle, icon: IconAward, action: { to: "/credentials" } })
+  certifications.forEach((c) =>
+    items.push({ group: "Certifications", label: c.title, hint: c.subtitle, icon: IconAward, action: { to: "/certifications" } })
+  );
+  achievements.forEach((c) =>
+    items.push({ group: "Achievements", label: c.title, hint: c.subtitle, icon: IconAward, action: { to: "/achievements" } })
   );
   contacts
     .filter((c) => c.type === "link")

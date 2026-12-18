@@ -46,7 +46,7 @@ const Navbar = () => {
           {/* Brand */}
           <Link to="/" className="flex items-center gap-2.5 rounded-xl pr-2" aria-label={`${profile.shortName}, home`}>
             <HexagonCoreLogo size={40} />
-            <span className="hidden font-display text-[16px] font-semibold tracking-tight text-white xs:block">
+            <span className="hidden font-display text-[16px] font-semibold tracking-tight text-white xs:block lg:hidden xl:block">
               {profile.shortName}
             </span>
           </Link>
@@ -59,7 +59,7 @@ const Navbar = () => {
                   to={l.path}
                   end={l.path === "/"}
                   className={({ isActive }) =>
-                    `relative z-10 block rounded-lg px-3.5 py-2 text-[13.5px] font-medium transition-colors ${
+                    `relative z-10 block rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors xl:px-3.5 ${
                       isActive ? "text-white" : "text-secondary hover:text-white"
                     }`
                   }
@@ -89,8 +89,8 @@ const Navbar = () => {
               aria-label="Search the site"
             >
               <IconSearch width={16} height={16} />
-              <span className="hidden md:inline">Search</span>
-              <span className="kbd hidden md:inline-flex">{isMac ? "⌘K" : "Ctrl K"}</span>
+              <span className="hidden md:inline lg:hidden xl:inline">Search</span>
+              <span className="kbd hidden md:inline-flex lg:hidden xl:inline-flex">{isMac ? "⌘K" : "Ctrl K"}</span>
             </button>
 
             {profile.resumeUrl ? (
