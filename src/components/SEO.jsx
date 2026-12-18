@@ -16,7 +16,7 @@ import { Helmet } from "react-helmet-async";
 ═══════════════════════════════════════════════════════════════════════════ */
 
 const SITE_NAME  = "Litheesh Velakaturi Rambabu";
-const SITE_URL   = "https://litheesh.dev";
+const SITE_URL   = "https://litheesh.com";
 const OG_IMAGE   = `${SITE_URL}/og-image.png`;   // place a 1200×630 image in /public
 const AUTHOR     = "Litheesh Velakaturi Rambabu";
 const TWITTER_HANDLE = "@litheeshvr";

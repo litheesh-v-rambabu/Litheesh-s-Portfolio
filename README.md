@@ -1,6 +1,6 @@
 # Litheesh V R — Personal Portfolio
 
-A personal portfolio website built with React and Vite, featuring 3D animations, multi-page routing, and a PHP SMTP contact form. Live at [litheesh.com](https://litheesh.com).
+A personal portfolio website built with React and Vite, with a dark glass design, a Ctrl/Cmd+K command palette, multi-page routing, and a PHP SMTP contact form. Live at [litheesh.com](https://litheesh.com).
 
 ---
 
@@ -8,7 +8,7 @@ A personal portfolio website built with React and Vite, featuring 3D animations,
 
 - **Framework**: React 18 + Vite
 - **Routing**: React Router DOM (SPA with multiple pages)
-- **3D Graphics**: Three.js, @react-three/fiber, @react-three/drei
+- **3D Graphics**: Three.js, @react-three/fiber, @react-three/drei (lazy-loaded for the Contact page globe only)
 - **Animations**: Framer Motion
 - **Styling**: Tailwind CSS
 - **Contact Form**: PHP + PHPMailer (SMTP)
@@ -21,12 +21,12 @@ A personal portfolio website built with React and Vite, featuring 3D animations,
 
 | Route | Description |
 |---|---|
-| `/` | Home — About, Projects preview, Contact |
-| `/about` | Extended about section |
-| `/experience` | Work timeline and tech stack |
-| `/projects` | Full projects listing with AI/ML and Web tabs |
-| `/certifications` | Certifications grid |
-| `/achievements` | Achievement cards |
+| `/` | Home: hero, about, featured projects, experience, skills, credentials |
+| `/about` | Bio, education, focus areas and skills |
+| `/experience` | Work timeline |
+| `/projects` | All projects with AI/ML and Web tabs, search, and a detail view at `/projects#project-slug` |
+| `/certifications` | Certifications |
+| `/achievements` | Publications and achievements |
 | `/contact` | Contact form with 3D Earth |
 | `/privacy-policy` | Privacy policy |
 
@@ -34,72 +34,41 @@ A personal portfolio website built with React and Vite, featuring 3D animations,
 
 ## Features
 
-- 3D animated robot on the Hero section
-- 3D Earth globe on the Contact section
-- Animated star field background
-- Dark theme throughout (`#050816` base)
-- Cookie consent banner
-- SEO meta tags per page
+- Command palette (Ctrl/Cmd+K or `/`) to jump to any page, project, role or link
+- Floating navbar with the active section highlighted, and a full-screen menu on phones
+- Filterable, searchable project gallery with shareable detail popups
+- Scroll progress bar, back-to-top button and reduced-motion support
+- CSS aurora background (no WebGL on most pages)
+- SHISIYA, a built-in keyword chatbot that answers questions about the resume
+- SEO meta tags and JSON-LD per page
 - Fully responsive with a custom `xs: 450px` breakpoint
-- AI/ML and Web project tabs with metrics display
 
 ---
 
 ## Project Structure
 
 ```
-Lithi's_portflio/
+Litheesh-s-Portfolio/
 ├── index.html
 ├── vite.config.js
 ├── tailwind.config.cjs
-├── postcss.config.cjs
-├── package.json
 ├── api/
 │   ├── contact.php          ← SMTP contact endpoint
 │   ├── config.example.php   ← Copy to config.php and add credentials
 │   └── vendor/              ← PHPMailer (included)
 └── src/
     ├── main.jsx
-    ├── App.jsx
-    ├── index.css
-    ├── styles.js
-    ├── pages/
-    │   ├── HomePage.jsx
-    │   ├── AboutPage.jsx
-    │   ├── ExperiencePage.jsx
-    │   ├── ProjectsPage.jsx
-    │   ├── CertificationsPage.jsx
-    │   ├── AchievementsPage.jsx
-    │   ├── ContactPage.jsx
-    │   ├── PrivacyPolicyPage.jsx
-    │   └── NotFoundPage.jsx
+    ├── App.jsx              ← Layout, routes and redirects
+    ├── index.css            ← Design tokens and shared component classes
+    ├── pages/               ← One file per route
     ├── components/
-    │   ├── Navbar.jsx
-    │   ├── Hero.jsx
-    │   ├── About.jsx
-    │   ├── Experience.jsx
-    │   ├── Tech.jsx
-    │   ├── Works.jsx
-    │   ├── Contact.jsx
-    │   ├── Footer.jsx
-    │   ├── Certifications.jsx
-    │   ├── Achievements.jsx
-    │   ├── AllProjects.jsx
-    │   ├── SEO.jsx
-    │   ├── Loader.jsx
-    │   ├── CookieConsent.jsx
-    │   └── canvas/
-    │       ├── Ball.jsx
-    │       ├── Computers.jsx
-    │       ├── Earth.jsx
-    │       ├── RobotCanvas.jsx
-    │       └── Stars.jsx
+    │   ├── Navbar.jsx, Hero.jsx, Contact.jsx, Footer.jsx, Chatbot.jsx, SEO.jsx
+    │   ├── ui/              ← Background, CommandPalette, Reveal, SectionHeader, Icons…
+    │   ├── sections/        ← ExperienceTimeline, ProjectExplorer, ProjectModal, SkillsGrid…
+    │   └── canvas/Earth.jsx ← The only 3D scene
     ├── constants/
-    │   └── index.js        ← All site data lives here
-    ├── utils/
-    │   └── motion.js
-    └── hoc/
-        └── SectionWrapper.jsx
+    │   └── index.js         ← All site content lives here
+    └── utils/slug.js
 ```
 
 ---
@@ -110,8 +79,8 @@ Lithi's_portflio/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/your-repo-name.git
-cd "Lithi's_portflio"
+git clone https://github.com/litheesh-v-rambabu/Litheesh-s-Portfolio.git
+cd Litheesh-s-Portfolio
 
 # 2. Install dependencies
 npm install --legacy-peer-deps
@@ -164,7 +133,7 @@ If you prefer Composer on the server instead of the bundled vendor folder, run `
 
 ## Updating Content
 
-All site content — skills, work experience, projects, certifications, and achievements — is managed from a single file:
+All site content (profile, bio, skills, work experience, projects, certifications and achievements) is managed from a single file:
 
 ```
 src/constants/index.js
@@ -174,7 +143,11 @@ src/constants/index.js
 
 **To add a certification**, append an entry to the `certifications` array using the template provided in comments.
 
-**To update experience**, edit the `experiences` array. Entries are ordered newest to oldest.
+**To update experience**, edit the `experiences` array. Entries are ordered newest to oldest. A role without a logo can set `icon: null` and `initials` instead.
+
+**To change the home page's featured projects**, edit `FEATURED` in `src/pages/HomePage.jsx`.
+
+**The chatbot's answers** are written in `src/components/Chatbot.jsx` (`intents`). Update them when the resume changes.
 
 **To add company logos**, save the image to `src/assets/company/`, export it from `src/assets/index.js`, then import it in `constants/index.js`.
 
@@ -182,18 +155,19 @@ src/constants/index.js
 
 ## Work Experience
 
-1. Junior AI/ML Engineer — Isahghan Minds (Apr 2024 – Aug 2025)
-2. Software Engineer Intern — ESI Software (Aug 2023 – Nov 2023)
-3. Machine Learning Intern — Coincent.ai (Apr 2023 – May 2023)
-4. Freelance Web Developer — Self-Employed (Mar 2023 – Present)
+1. AI Engineering Intern — Origin Studios via Ganson Street (Aug 2026 – Present)
+2. Software AI Engineer — Isahghan Minds (Dec 2023 – Aug 2025)
+3. Software Engineer Intern — ESI Software (Aug 2023 – Nov 2023)
+4. Machine Learning Intern — Coincent.ai (Apr 2023 – May 2023)
+5. Freelance Web Developer — Self-Employed (Mar 2023 – Present)
 
 ---
 
 ## Projects
 
-**AI/ML:** Code Suggester, Brain Tumor Segmentation, NLTA, Dog Breed Classifier, Blockchain eVoting
+**AI/ML:** Multi-Agent RAG Platform, Agent Flight Recorder, Enterprise GenAI RAG API, ML Model Serving Pipeline, SmartSnow, Code Suggester, Diffusion-Based Peptide Sequencing, Brain Tumor Segmentation, NLTA, Blockchain e-Voting
 
-**Web:** AnbuCocoMart, KSModular, IsanghanMinds, Stavat, Ausmile, Evice
+**Web:** Isanghan Minds, Stavat Artventure
 
 ---
 

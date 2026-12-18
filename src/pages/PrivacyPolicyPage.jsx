@@ -1,20 +1,19 @@
 import React from 'react';
 import SEO from '../components/SEO';
-import { styles } from '../styles';
-import { SectionWrapper } from '../hoc';
 
 const PrivacyPolicyPage = () => {
   return (
     <>
       <SEO
         title="Privacy Policy — Litheesh Velakaturi Portfolio"
-        description="Learn how litheesh.dev collects, uses, and protects your personal data when you visit this AI & ML engineer portfolio website."
-        canonical="https://litheesh.dev/privacy"
+        description="Learn how litheesh.com collects, uses, and protects your personal data when you visit this AI & ML engineer portfolio website."
+        canonical="https://litheesh.com/privacy-policy"
         robots="noindex, follow"
       />
-      <div className="pt-24 sm:pt-32 max-w-4xl mx-auto">
-        <h1 className={`${styles.sectionHeadText} text-center`}>Privacy Policy</h1>
-        <div className="mt-8 text-secondary text-lg leading-relaxed space-y-4">
+      <div className="container-x max-w-3xl pb-24 pt-36 sm:pt-44">
+        <p className="eyebrow">Legal</p>
+        <h1 className="heading mt-3">Privacy Policy</h1>
+        <div className="mt-8 text-secondary text-[16px] leading-relaxed space-y-4">
           <p>Effective Date: October 18, 2025</p>
           <p>Welcome to litheesh.com. This privacy policy explains how I collect, use, and protect the personal information you provide when you visit my portfolio.</p>
           
@@ -41,5 +40,4 @@ const PrivacyPolicyPage = () => {
   );
 };
 
-// Use the HOC to get the standard padding and styling
-export default SectionWrapper(PrivacyPolicyPage, "");
+export default PrivacyPolicyPage;
