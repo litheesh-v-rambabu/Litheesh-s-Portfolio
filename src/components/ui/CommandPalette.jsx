@@ -136,7 +136,7 @@ const Palette = ({ onClose }) => {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -12, scale: 0.98 }}
         transition={{ duration: 0.18 }}
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-[#0b0d18]/95 shadow-2xl"
+        className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/10 bg-[#100d25]/95 shadow-2xl"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-white/10 px-4">
