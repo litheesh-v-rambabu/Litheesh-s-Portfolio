@@ -6,8 +6,8 @@ const PrivacyPolicyPage = () => {
     <>
       <SEO
         title="Privacy Policy — Litheesh Velakaturi Portfolio"
-        description="Learn how litheesh.dev collects, uses, and protects your personal data when you visit this AI & ML engineer portfolio website."
-        canonical="https://litheesh.dev/privacy-policy"
+        description="Learn how litheesh.com collects, uses, and protects your personal data when you visit this AI & ML engineer portfolio website."
+        canonical="https://litheesh.com/privacy-policy"
         robots="noindex, follow"
       />
       <div className="container-x max-w-3xl pb-24 pt-36 sm:pt-44">
