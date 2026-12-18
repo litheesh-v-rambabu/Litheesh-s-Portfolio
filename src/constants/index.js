@@ -217,7 +217,7 @@ const experiences = [
       "Validated REST API responses with Postman across 10+ endpoints.",
     ],
   },
-  // The two roles below are not on the latest resume. They stay until you say otherwise.
+  // The two roles below are not on the latest resume; kept on purpose.
   {
     title: "Machine Learning Intern",
     company_name: "Coincent.ai",
@@ -376,7 +376,7 @@ const projects = [
     live_site_link: null,
   },
 
-  // The AI/ML projects below are not on the latest resume. They stay until you say otherwise.
+  // The AI/ML projects below are not on the latest resume; kept on purpose.
   {
     name: "AI-Powered Code Suggester in IDEs",
     category: "aiml",
