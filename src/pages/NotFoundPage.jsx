@@ -10,7 +10,7 @@ const NotFoundPage = () => {
       <SEO
         title="404 — Page Not Found | Litheesh Velakaturi Portfolio"
         description="The page you were looking for could not be found. Head back to Litheesh Velakaturi's portfolio homepage."
-        canonical="https://litheesh.dev/404"
+        canonical="https://litheesh.com/404"
         robots="noindex, follow"
       />
       <section className="container-x flex min-h-[80vh] flex-col items-center justify-center pt-32 text-center">

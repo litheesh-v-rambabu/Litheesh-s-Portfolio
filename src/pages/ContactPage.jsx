@@ -7,14 +7,14 @@ const ContactPage = () => (
         title="Contact Litheesh Velakaturi — Hire an AI & ML Engineer"
         description="Get in touch with Litheesh Velakaturi Rambabu — AI & ML Engineer based in New York, NY. Open to full-time roles, research collaborations, freelance projects, and internships. Email: vrlitheesh2002@gmail.com | Phone: +1 (716) 368-9971 | LinkedIn: litheesh-rambabu"
         keywords="hire AI ML engineer, contact Litheesh Velakaturi, AI engineer New York, machine learning freelance, LLM developer for hire, AI engineer available, recruit AI engineer, collaborate AI project"
-        canonical="https://litheesh.dev/contact"
+        canonical="https://litheesh.com/contact"
         name="Litheesh Velakaturi Rambabu"
         type="article"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
           "name": "Contact Litheesh Velakaturi Rambabu",
-          "url": "https://litheesh.dev/contact",
+          "url": "https://litheesh.com/contact",
           "description": "Contact page for Litheesh Velakaturi Rambabu, AI & ML Engineer based in New York, NY.",
           "mainEntity": {
             "@type": "Person",
