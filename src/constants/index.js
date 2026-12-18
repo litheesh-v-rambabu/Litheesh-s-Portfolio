@@ -51,6 +51,64 @@ import {
   logo
 } from "../assets";
 
+// ─── PROFILE ─────────────────────────────────────────────────────────────────
+// One place for the facts the hero, footer, command palette and SEO share.
+export const profile = {
+  name: "Litheesh Velakaturi Rambabu",
+  shortName: "Litheesh V R",
+  firstName: "Litheesh",
+  role: "AI & ML Engineer",
+  // Rotating words in the hero headline
+  roles: ["LLM agents & RAG", "time-series forecasting", "computer vision pipelines", "production ML APIs"],
+  tagline:
+    "I build LLM agents, RAG systems and forecasting models, and ship them as tested, monitored APIs that hold up in production.",
+  location: "New York, NY",
+  availability: "Open to full-time AI / ML roles",
+  email: "vrlitheesh2002@gmail.com",
+  github: "https://github.com/litheesh-v-rambabu",
+  linkedin: "https://www.linkedin.com/in/litheesh-rambabu",
+  // Put the resume PDF in /public and set the path, e.g. "/Litheesh_Resume.pdf"
+  resumeUrl: null,
+  education: [
+    {
+      degree: "M.S. in Engineering Science (Artificial Intelligence)",
+      school: "State University of New York at Buffalo",
+      date: "Aug 2025 – Dec 2026",
+    },
+    {
+      degree: "B.E. in Artificial Intelligence and Machine Learning",
+      school: "Visvesvaraya Technological University (KSIT)",
+      date: "Dec 2020 – Jun 2024",
+    },
+  ],
+};
+
+// Short bio shown on the home and About pages (one paragraph per entry).
+export const bio = [
+  "I'm an AI and machine learning engineer who builds practical systems for real business needs: forecasting models, retrieval and agent pipelines, computer vision, and the APIs that put them in front of people.",
+  "Right now I'm an AI Engineering Intern at Origin Studios, forecasting song popularity from 100M+ records of music data, while finishing my M.S. in AI at the University at Buffalo. Before that I spent close to two years at Isahghan Minds shipping computer vision inspection, semantic search and LLM chatbots on AWS. I care about systems that are tested, measured and honest about how well they work.",
+];
+
+// "What I do" cards
+export const focusAreas = [
+  {
+    title: "LLMs & Agents",
+    description: "RAG with hybrid retrieval and re-ranking, LangGraph multi-agent systems, MCP servers and LoRA/QLoRA fine-tuning.",
+    icon: "spark",
+  },
+  {
+    title: "Applied ML & Forecasting",
+    description: "Gradient boosting, time-series forecasting, computer vision and reinforcement learning, judged on held-out data.",
+    icon: "cpu",
+  },
+  {
+    title: "Serving & MLOps",
+    description: "FastAPI and Flask services in Docker, GPU inference, drift monitoring, pytest suites and CI/CD on AWS.",
+    icon: "code",
+  },
+];
+
+// Top navigation, same pages as the original site.
 export const navLinks = [
   { path: "/", title: "Home" },
   { path: "/about", title: "About" },
@@ -59,6 +117,30 @@ export const navLinks = [
   { path: "/certifications", title: "Certifications" },
   { path: "/achievements", title: "Achievements" },
   { path: "/contact", title: "Contact" },
+];
+
+// Skills grouped for the new skills grid (shown as text chips, no 3D icons).
+export const skillGroups = [
+  {
+    title: "ML & Modeling",
+    items: ["XGBoost", "LightGBM", "CatBoost", "Random Forest", "PyTorch", "TensorFlow", "scikit-learn", "Time-series forecasting", "Computer vision", "Reinforcement learning (SB3, Gymnasium)", "Statistical testing", "Model evaluation"],
+  },
+  {
+    title: "LLMs & Agents",
+    items: ["LLM fine-tuning (LoRA / QLoRA)", "RAG", "LangGraph", "LangChain", "Hugging Face", "MCP", "LLM-as-judge", "Re-ranking"],
+  },
+  {
+    title: "Serving & Cloud",
+    items: ["FastAPI", "REST APIs", "Docker", "AWS (EC2, S3, Lambda)", "GPU inference (CUDA)", "CI/CD", "pytest", "Linux"],
+  },
+  {
+    title: "Data & Databases",
+    items: ["Pandas", "NumPy", "Feature engineering", "PostgreSQL", "MongoDB", "ChromaDB", "FAISS", "Pinecone"],
+  },
+  {
+    title: "Languages",
+    items: ["Python", "C++", "SQL", "Java", "JavaScript"],
+  },
 ];
 
 const services = [
@@ -93,34 +175,54 @@ const technologies = [
 
 const experiences = [
   {
-    title: "Junior AI/ML Engineer",
-    company_name: "Isahghan Minds",
-    icon: isanghan_minds,       // Replace with real company logo when available
-    iconBg: "#0a1628",
-    date: "Apr 2024 – Aug 2025",
+    title: "AI Engineering Intern",
+    company_name: "Origin Studios (via Ganson Street)",
+    location: "Remote",
+    icon: null,                 // no logo yet: the timeline shows initials
+    initials: "OS",
+    iconBg: "#101a2e",
+    date: "Aug 2026 – Present",
     points: [
-      "Built and deployed LLM-powered product features and intelligent chatbots, enabling automated conversational workflows that reduced manual intervention by 60–80%.",
-      "Designed and implemented AI-driven recommendation and semantic search systems, improving content discovery accuracy by 55% across the product.",
-      "Developed and optimized computer vision pipelines for process automation using YOLOv8 and OpenCV, achieving 70–80% real-time detection accuracy.",
-      "Fine-tuned domain-specific LLMs and built scalable REST APIs for production ML model deployment using FastAPI, LangChain, RAG Pipelines, and Hugging Face.",
+      "Building time-series models for a music world model that forecast each song's popularity trend over the next 7 to 14 days from genre and track variables, using Python pipelines over 100M+ records of multi-source music data.",
+      "Engineered an artist-blind approach that removes artist identity from training, so a strong song by an unknown artist is not missed and predictions rest on the music.",
+      "Benchmarked XGBoost, LightGBM, CatBoost and Random Forest; XGBoost led with 0.89 AUC for hits and 0.46 R² for popularity.",
+      "Classified songs into 10 genres at 71.8% accuracy and predicted mood at 0.87 AUC from audio features alone.",
+      "Analyzed feature importance, showing genre, danceability, loudness, instrumentalness and energy as the top drivers of song success.",
+    ],
+  },
+  {
+    title: "Software AI Engineer",
+    company_name: "Isahghan Minds",
+    location: "Bangalore, India",
+    icon: isanghan_minds,
+    iconBg: "#0a1628",
+    date: "Dec 2023 – Aug 2025",
+    points: [
+      "Replaced manual inspection across nearly all internal inspection tasks with computer vision pipelines running real-time inference on production image streams at 70%+ detection accuracy, cutting inspection time from 2 hours to 15 minutes.",
+      "Built recommendation and semantic search systems with sentence embeddings, vector search and re-ranking over product content, improving content discovery accuracy 55% over the keyword-based baseline.",
+      "Developed SQL and Pandas ETL pipelines loading training and retrieval data into PostgreSQL and vector stores for scheduled retraining and evaluation.",
+      "Fine-tuned open-weight LLMs with PEFT (LoRA/QLoRA) via Hugging Face, and served production ML models through REST APIs with GPU inference (CUDA), shipped via CI/CD pipelines.",
+      "Deployed LLM-powered chatbots on AWS, gathering requirements and demoing with clients, cutting manual intervention 60%+.",
     ],
   },
   {
     title: "Software Engineer Intern",
     company_name: "ESI Software (India) Pvt. Ltd.",
-    icon: esi_software,           // Replace with real company logo when available
+    location: "Bangalore, India",
+    icon: esi_software,
     iconBg: "#1d2b3a",
     date: "Aug 2023 – Nov 2023",
     points: [
-      "Developed data management components for a Simulation Data Management (SDM) system using Graph DB, improving data accessibility by 40%.",
-      "Implemented read/write operations in Java for graph-based query execution, reducing manual data access overhead by 30%.",
-      "Validated REST API responses and ML model query results using Postman across 10+ simulation pipeline endpoints on AWS, ensuring 100% data integrity across Docker-containerized ML workflows.",
+      "Engineered graph-database data management for a Simulation Data Management system with a Java read/write query layer, improving data accessibility for TensorFlow and PyTorch ML pipelines by 40%.",
+      "Integrated scikit-learn and computer vision model outputs into the simulation data platform, cutting data-access overhead 30%.",
+      "Validated REST API responses with Postman across 10+ endpoints.",
     ],
   },
+  // The two roles below are not on the latest resume; kept on purpose.
   {
     title: "Machine Learning Intern",
     company_name: "Coincent.ai",
-    icon: coincent,          // Replace with real company logo when available
+    icon: coincent,
     iconBg: "#1a0a0a",
     date: "Apr 2023 – May 2023",
     points: [
@@ -159,6 +261,124 @@ const projects = [
   // ══════════════════════════════════════════════════════════════════════════
 
   {
+    name: "Multi-Agent RAG Platform for Support Operations",
+    category: "aiml",
+    description: "A microservice platform where LangGraph orchestrates RAG, extraction and triage agents for support teams, serving 30K+ requests a month.",
+    bullets: [
+      "Designed a scalable microservice platform (Python, FastAPI, Docker) with LangGraph orchestration unifying RAG, extraction and triage agents, serving 30K+ requests/month at 40% higher throughput.",
+      "Lifted precision@k from 68% to 87% with a retrieval pipeline (Chroma/FAISS, re-ranking) and a QLoRA classifier, cutting hallucinations 48% and inference cost 93% vs. direct LLM calls.",
+      "Shipped an MCP server and REST API with CI/CD (pytest, GitHub Actions, LLM-as-judge), circuit breakers and exponential-backoff retries.",
+      "Held 99.2% uptime at P95 latency under 1,800 ms.",
+    ],
+    tags: [
+      { name: "LangGraph" }, { name: "FastAPI" }, { name: "Chroma / FAISS" },
+      { name: "QLoRA" }, { name: "MCP" }, { name: "Docker" },
+    ],
+    metrics: [
+      { label: "Precision@k", value: "68→87%", color: "#4ade80" },
+      { label: "Inference cost", value: "−93%", color: "#60a5fa" },
+      { label: "Uptime", value: "99.2%", color: "#f472b6" },
+    ],
+    source_code_link: "https://github.com/litheesh-v-rambabu/multi-agent-rag-platform",
+    live_site_link: null,
+  },
+
+  {
+    name: "Agent Flight Recorder",
+    category: "aiml",
+    description: "Failure analysis and regression testing for LLM agents: every LLM and tool call is recorded, failures are clustered, and failed runs become tests.",
+    bullets: [
+      "Architected a Python observability pipeline recording every LLM and tool call as structured spans in SQLite, tracing about 700 runs across 120 tasks via a FastAPI service.",
+      "Detected failures with rule-based checks, LLM-as-judge scoring and embedding clustering (sentence-transformers, HDBSCAN, UMAP), reaching 0.76 precision and 0.56 recall on 100 labeled failures.",
+      "Automated regression testing by converting failed traces into reusable test cases and comparing agent versions with Wilson intervals and McNemar's test.",
+      "Added a CI gate that blocks releases when the pass rate drops by more than 7 points.",
+    ],
+    tags: [
+      { name: "Python" }, { name: "FastAPI" }, { name: "SQLite" },
+      { name: "LLM-as-judge" }, { name: "HDBSCAN / UMAP" },
+    ],
+    metrics: [
+      { label: "Runs traced", value: "~700", color: "#4ade80" },
+      { label: "Precision", value: "0.76", color: "#60a5fa" },
+      { label: "CI gate", value: "7 pts", color: "#f472b6" },
+    ],
+    source_code_link: "https://github.com/litheesh-v-rambabu/agent-flight-recorder",
+    live_site_link: null,
+  },
+
+  {
+    name: "Enterprise GenAI RAG API",
+    category: "aiml",
+    description: "A production-shaped RAG service with hybrid search, cited answers, PII redaction and a provider-agnostic LLM layer for OpenAI, Azure OpenAI and Gemini.",
+    bullets: [
+      "Built a RAG service (Python, FastAPI, Docker) with hybrid retrieval fusing TF-IDF cosine search with BM25, so paraphrased questions and exact error codes both find the right passage, with cited sources and per-hit scores.",
+      "Implemented LlamaIndex ingestion, token-aware chunking with overlap and hybrid prompting (system instruction, retrieved context, few-shot example, grounding rules).",
+      "Added a provider-agnostic LLM layer for OpenAI, Azure OpenAI and Google Gemini, plus an offline local provider for CI.",
+      "Added responsible-AI guardrails that redact PII (email, phone, SSN, card) before indexing or any provider call and reject prompt-injection attempts, covered by an offline pytest suite (9 tests) and GitHub Actions CI.",
+    ],
+    tags: [
+      { name: "FastAPI" }, { name: "LlamaIndex" }, { name: "BM25 + TF-IDF" },
+      { name: "OpenAI / Azure / Gemini" }, { name: "pytest" },
+    ],
+    metrics: [
+      { label: "Retrieval", value: "Hybrid", color: "#4ade80" },
+      { label: "LLM providers", value: "3 + local", color: "#60a5fa" },
+      { label: "Tests", value: "9 offline", color: "#f472b6" },
+    ],
+    source_code_link: "https://github.com/litheesh-v-rambabu/enterprise-genai-rag-api",
+    live_site_link: null,
+  },
+
+  {
+    name: "ML Model Serving Pipeline",
+    category: "aiml",
+    description: "Training, deployment and drift monitoring for support-ticket triage, so the model that was evaluated is exactly the model that is served.",
+    bullets: [
+      "Built an end-to-end pipeline: scikit-learn TF-IDF and logistic-regression training over labelled tickets, stratified held-out evaluation and a versioned model registry artifact with metadata.",
+      "Served predictions through a Flask API (health, predict with confidence and per-class probabilities, metrics, model metadata) packaged with Docker and gunicorn.",
+      "Added live drift monitoring using the Population Stability Index between training and live label distributions to flag when retraining is needed.",
+      "Covered training, prediction, API validation and drift detection with an offline pytest suite (6 tests) and GitHub Actions CI.",
+    ],
+    tags: [
+      { name: "scikit-learn" }, { name: "Flask" }, { name: "Docker" },
+      { name: "Drift (PSI)" }, { name: "GitHub Actions" },
+    ],
+    metrics: [
+      { label: "Drift metric", value: "PSI", color: "#4ade80" },
+      { label: "Registry", value: "Versioned", color: "#60a5fa" },
+      { label: "Tests", value: "6 offline", color: "#f472b6" },
+    ],
+    source_code_link: "https://github.com/litheesh-v-rambabu/ml-model-serving-pipeline",
+    live_site_link: null,
+  },
+
+  {
+    name: "SmartSnow",
+    subtitle: "Deep reinforcement learning for urban snow plow routing",
+    category: "aiml",
+    description: "Deep reinforcement learning agents that route snow plows over Buffalo's real road network under simulated, NOAA-calibrated snowfall.",
+    bullets: [
+      "Modeled Buffalo's road network (OSMnx: 5,191 nodes, 8,040 edges) as a Gymnasium environment with NOAA-calibrated Gamma snowfall.",
+      "Cut the state space 200× (8,040D to 40D) via Louvain community clustering.",
+      "Redesigned a sparse urgency-decay reward into a dense clearance-mode reward for a 17× clearance gain.",
+      "Trained PPO, A2C, DQN and MaskablePPO agents in Stable-Baselines3 for 10M timesteps on dual NVIDIA L40S GPUs.",
+      "Across 50 episodes at 5 snowfall intensities, DQN cleared 80% of critical arterial roads in high snowfall versus 0% for a greedy baseline.",
+    ],
+    tags: [
+      { name: "Reinforcement Learning" }, { name: "Stable-Baselines3" }, { name: "Gymnasium" },
+      { name: "OSMnx" }, { name: "MaskablePPO / DQN" },
+    ],
+    metrics: [
+      { label: "Arterials cleared", value: "80%", color: "#4ade80" },
+      { label: "Clearance gain", value: "17×", color: "#60a5fa" },
+      { label: "Timesteps", value: "10M", color: "#f472b6" },
+    ],
+    source_code_link: "https://github.com/litheesh-v-rambabu/Smart_Snow",
+    live_site_link: null,
+  },
+
+  // The AI/ML projects below are not on the latest resume; kept on purpose.
+  {
     name: "AI-Powered Code Suggester in IDEs",
     category: "aiml",
     description: "Fine-tuned CodeLlama-7B on 50K+ Python functions using LoRA/PEFT to deliver intelligent, context-aware code completions directly inside IDEs.",
@@ -181,34 +401,6 @@ const projects = [
       { label: "Accuracy Gain", value: "+28%", color: "#4ade80" },
       { label: "Inference", value: "250ms", color: "#60a5fa" },
       { label: "GPU Mem ↓", value: "60%", color: "#f472b6" },
-    ],
-    gradient: "blue-purple",
-    source_code_link: null,
-    live_site_link: null,
-  },
-
-  {
-    name: "SmartSnow",
-    category: "aiml",
-    description: "Developed a multi-agent reinforcement learning framework to optimize snow plow routing in Buffalo, NY, utilizing real-time OpenStreetMap (OSMnx) road networks and historical NOAA weather data.",
-    bullets: [
-      "Built BuffaloSnowEnv, a custom Gymnasium environment simulating stochastic snow accumulation and multi-agent plow operations over Buffalo's real city grid via OSMnx.",
-      "Implemented MaskablePPO with action masking to prevent trucks from selecting unreachable segments, reducing wasted exploration and improving sample efficiency.",
-      "Designed a 32-dimensional zone-compressed state space using Louvain community detection to ensure scalability across thousands of real-world road intersections.",
-      "Formulated an urgency-decay reward function to prioritize critical infrastructure (hospitals, highways) while penalizing fuel inefficiency and delayed clearance.",
-      "Trained and evaluated DQN, PPO, and A2C agents across 1 million timesteps, backed by automated evaluation pipelines and 100% passing rates across 17 unit tests."
-    ],
-    tags: [
-      { name: "Reinforcement Learning", color: "blue-text-gradient" },
-      { name: "MaskablePPO / A2C", color: "green-text-gradient" },
-      { name: "Gymnasium", color: "pink-text-gradient" },
-      { name: "OSMnx", color: "blue-text-gradient" },
-      { name: "Stable-Baselines3", color: "pink-text-gradient" },
-    ],
-    metrics: [
-      { label: "Training Steps", value: "1M+", color: "#4ade80" },
-      { label: "Test Coverage", value: "100%", color: "#60a5fa" },
-      { label: "City Nodes", value: "~12K", color: "#f472b6" },
     ],
     gradient: "blue-purple",
     source_code_link: null,
@@ -381,13 +573,13 @@ const contacts = [
     name: "GitHub",
     icon: github,
     type: "link",
-    link: "https://github.com/VRLITHI",
+    link: "https://github.com/litheesh-v-rambabu",
   },
   {
     name: "LinkedIn",
     icon: linkedin,
     type: "link",
-    link: "https://www.linkedin.com/in/litheesh-velakaturi-rambabu/",
+    link: "https://www.linkedin.com/in/litheesh-rambabu",
   },
   
   {
