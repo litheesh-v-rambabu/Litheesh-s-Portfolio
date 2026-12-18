@@ -34,7 +34,7 @@ const ProjectModal = ({ project, onClose }) => {
         exit={{ y: 40, opacity: 0 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         onMouseDown={(e) => e.stopPropagation()}
-        className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-white/10 bg-[#0b0d18] sm:rounded-3xl"
+        className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-white/10 bg-[#100d25] sm:rounded-3xl"
       >
         {project.image && (
           <img src={project.image} alt="" className="h-52 w-full object-cover object-top sm:h-64" />

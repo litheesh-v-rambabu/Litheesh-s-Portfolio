@@ -83,6 +83,17 @@ export const profile = {
   ],
 };
 
+// Current role line under the hero headline.
+export const now = "AI Engineering Intern at Origin Studios · M.S. in AI, University at Buffalo (Dec 2026)";
+
+// Impact numbers shown under the hero, each from the resume.
+export const highlights = [
+  { value: "0.89 AUC", label: "Song hit prediction", where: "Origin Studios" },
+  { value: "2 h → 15 min", label: "Inspection time with computer vision", where: "Isahghan Minds" },
+  { value: "−93%", label: "LLM inference cost vs. direct calls", where: "Multi-Agent RAG Platform" },
+  { value: "99.2%", label: "Uptime at P95 under 1.8 s", where: "Multi-Agent RAG Platform" },
+];
+
 // Short bio shown on the home and About pages (one paragraph per entry).
 export const bio = [
   "I'm an AI and machine learning engineer who builds practical systems for real business needs: forecasting models, retrieval and agent pipelines, computer vision, and the APIs that put them in front of people.",
