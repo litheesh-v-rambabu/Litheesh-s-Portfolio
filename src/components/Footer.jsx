@@ -1,93 +1,72 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { contacts } from "../constants";
+import { contacts, navLinks, profile } from "../constants";
+import HexagonCoreLogo from "./ui/Logo";
+import { contactIcon } from "./ui/Icons";
 
 const Footer = () => {
-  const socialLinks = contacts.filter((c) => c.type === "link");
-  const emailContact = contacts.find((c) => c.type === "copy" && c.value?.includes("@"));
-
+  const socials = contacts.filter((c) => c.type === "link");
   return (
-    <footer className="relative w-full">
-      {/* Gradient top border */}
-      <div
-        className="w-full h-[1px]"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent 0%, #00cea8 30%, #bf61ff 70%, transparent 100%)",
-        }}
-      />
-
-      <div className="w-full bg-[#050816]/80 backdrop-blur-sm py-8 sm:py-10 px-6 sm:px-16">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
-
-          {/* ── Branding ── */}
-          <div className="flex flex-col items-center sm:items-start gap-1">
-            <Link to="/" onClick={() => window.scrollTo(0, 0)}>
-              <span
-                className=" font-black text-[20px] xs:text-[32px] sm:text-[24px] leading-tight"
-                style={{
-                  background: "transparent",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "white",
-                  backgroundClip: "text",
-                }}
-              >
-                Litheesh V R
-              </span>
-            </Link>
-            <p className="text-secondary text-[12px]">AI &amp; ML Engineer</p>
-            <p className="text-[#4b5563] text-[11px] mt-0.5">
-              Built with ✌️
-            </p>
-          </div>
-
-          {/* ── Icons + copyright ── */}
-          <div className="flex flex-col items-center sm:items-end gap-3">
-
-            {/* Social + Email icons */}
-            <div className="flex items-center gap-4">
-              {socialLinks.map((contact) => (
-                <motion.a
-                  key={contact.name}
-                  href={contact.link}
+    <footer className="relative mt-10 border-t border-white/[0.06]">
+      <div className="container-x grid gap-10 py-14 sm:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <Link to="/" className="flex items-center gap-2.5">
+            <HexagonCoreLogo size={36} />
+            <span className="font-display text-[17px] font-semibold text-white">{profile.shortName}</span>
+          </Link>
+          <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-secondary">
+            {profile.role} in {profile.location}. Building LLM, vision and ML systems that ship.
+          </p>
+          <div className="mt-5 flex gap-1">
+            {socials.map((s) => {
+              const Icon = contactIcon(s.name);
+              return (
+                <a
+                  key={s.name}
+                  href={s.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.2, y: -2 }}
-                  title={contact.name}
-                  className="opacity-70 hover:opacity-100 transition-opacity duration-200"
+                  aria-label={s.name}
+                  className="grid h-10 w-10 place-items-center rounded-xl text-secondary transition-colors hover:bg-white/5 hover:text-white"
                 >
-                  <img
-                    src={contact.icon}
-                    alt={contact.name}
-                    className="w-6 h-6 object-contain"
-                  />
-                </motion.a>
-              ))}
-
-              {/* Email icon */}
-              {emailContact && (
-                <motion.a
-                  href={emailContact.link}
-                  whileHover={{ scale: 1.2, y: -2 }}
-                  title={emailContact.value}
-                  className="opacity-70 hover:opacity-100 transition-opacity duration-200"
-                >
-                  <img
-                    src={emailContact.icon}
-                    alt="Email"
-                    className="w-6 h-6 object-contain"
-                  />
-                </motion.a>
-              )}
-            </div>
-
-            <p className="text-[#4b5563] text-[11px]">
-              &copy; {new Date().getFullYear()} Litheesh. All rights reserved.
-            </p>
+                  <Icon width={18} height={18} />
+                </a>
+              );
+            })}
           </div>
-
         </div>
+
+        <nav aria-label="Footer">
+          <h3 className="font-mono text-[11.5px] uppercase tracking-[0.18em] text-muted">Explore</h3>
+          <ul className="mt-4 grid grid-cols-2 gap-2 text-[14px] sm:grid-cols-1">
+            {navLinks.map((l) => (
+              <li key={l.path}>
+                <Link to={l.path} className="text-secondary transition-colors hover:text-white">
+                  {l.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h3 className="font-mono text-[11.5px] uppercase tracking-[0.18em] text-muted">Say hello</h3>
+          <a href={`mailto:${profile.email}`} className="mt-4 block break-all text-[14px] text-white hover:text-teal">
+            {profile.email}
+          </a>
+          {profile.resumeUrl && (
+            <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="mt-2 block text-[14px] text-secondary hover:text-white">
+              Download resume
+            </a>
+          )}
+          <Link to="/privacy-policy" className="mt-2 block text-[14px] text-secondary hover:text-white">
+            Privacy policy
+          </Link>
+        </div>
+      </div>
+      <div className="border-t border-white/[0.06]">
+        <p className="container-x py-6 text-[12.5px] text-muted">
+          © {new Date().getFullYear()} {profile.name}. Built with React, Tailwind and Framer Motion.
+        </p>
       </div>
     </footer>
   );
