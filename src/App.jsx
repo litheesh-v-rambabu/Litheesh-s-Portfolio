@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 
 import Navbar from "./components/Navbar";
@@ -16,14 +16,15 @@ import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import ExperiencePage from "./pages/ExperiencePage";
 import ProjectsPage from "./pages/ProjectsPage";
-import CredentialsPage from "./pages/CredentialsPage";
+import CertificationsPage from "./pages/CertificationsPage";
+import AchievementsPage from "./pages/AchievementsPage";
 import ContactPage from "./pages/ContactPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 const projectSlugs = new Set(projects.map((p) => slugify(p.name)));
 
-// New page: start at the top. Section hash (e.g. /credentials#certifications):
+// New page: start at the top. Section hash (e.g. /#skills):
 // scroll to it. Project hashes open a modal instead, so leave those alone.
 const ScrollManager = () => {
   const { pathname, hash } = useLocation();
@@ -63,10 +64,8 @@ const App = ({ Router = BrowserRouter, routerProps = {} }) => (
           <Route path="/about" element={<AboutPage />} />
           <Route path="/experience" element={<ExperiencePage />} />
           <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/credentials" element={<CredentialsPage />} />
-          {/* Old URLs from v1 */}
-          <Route path="/certifications" element={<Navigate to="/credentials#certifications" replace />} />
-          <Route path="/achievements" element={<Navigate to="/credentials#achievements" replace />} />
+          <Route path="/certifications" element={<CertificationsPage />} />
+          <Route path="/achievements" element={<AchievementsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="*" element={<NotFoundPage />} />

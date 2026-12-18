@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import Hero from "../components/Hero";
 import SectionHeader from "../components/ui/SectionHeader";
+import { IconArrowRight } from "../components/ui/Icons";
 import AboutSnapshot from "../components/sections/AboutSnapshot";
 import ExperienceTimeline from "../components/sections/ExperienceTimeline";
 import ProjectExplorer from "../components/sections/ProjectExplorer";
@@ -89,12 +91,19 @@ const HomePage = () => (
     </section>
 
     <section id="credentials" className="container-x pt-28 sm:pt-36">
-      <SectionHeader index="05" eyebrow="Credentials" title="Certifications & research" action={{ to: "/credentials", label: "See all" }} />
+      <SectionHeader index="05" eyebrow="Credentials" title="Certifications & research" action={{ to: "/certifications", label: "All certifications" }} />
       <div className="grid gap-5 md:grid-cols-3">
         {[...achievements.slice(0, 1), ...certifications.slice(0, 2)].map((c, i) => (
           <CredentialCard key={c.title} item={c} index={i} />
         ))}
       </div>
+      <Link
+        to="/achievements"
+        className="group mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-teal transition-colors hover:text-white"
+      >
+        All achievements and publications
+        <IconArrowRight className="transition-transform group-hover:translate-x-1" />
+      </Link>
     </section>
 
     <ContactCTA />

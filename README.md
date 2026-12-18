@@ -25,7 +25,8 @@ A personal portfolio website built with React and Vite, with a dark glass design
 | `/about` | Bio, education, focus areas and skills |
 | `/experience` | Work timeline |
 | `/projects` | All projects with AI/ML and Web tabs, search, and a detail view at `/projects#project-slug` |
-| `/credentials` | Certifications and achievements (`/certifications` and `/achievements` redirect here) |
+| `/certifications` | Certifications |
+| `/achievements` | Publications and achievements |
 | `/contact` | Contact form with 3D Earth |
 | `/privacy-policy` | Privacy policy |
 
