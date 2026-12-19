@@ -173,6 +173,34 @@ body {
 }
 
 /* ── Respect reduced motion ───────────────────────────────────────────────── */
+/* ── Animated logo (components/ui/Logo.jsx) ──────────────────────────────── */
+.logo-animated .logo-pulse {
+  animation: logo-pulse 3s linear infinite;
+}
+.logo-animated .logo-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-ring 3s ease-out infinite;
+}
+.logo-animated .logo-links {
+  animation: logo-links 1.6s linear infinite;
+}
+@keyframes logo-pulse {
+  0%   { stroke-dashoffset: 14; opacity: 0; }
+  6%   { opacity: 1; }
+  80%  { stroke-dashoffset: -86; opacity: 1; }
+  92%, 100% { stroke-dashoffset: -86; opacity: 0; }
+}
+@keyframes logo-ring {
+  0%   { opacity: 0; transform: scale(0.5); }
+  4%   { opacity: 0.55; transform: scale(0.9); }
+  16%  { opacity: 0; transform: scale(1.35); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+@keyframes logo-links {
+  to { stroke-dashoffset: -9; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
