@@ -46,7 +46,7 @@ const Navbar = () => {
           {/* Brand */}
           <Link to="/" className="flex items-center gap-2.5 rounded-xl pr-2" aria-label={`${profile.shortName}, home`}>
             <HexagonCoreLogo size={40} />
-            <span className="hidden font-display text-[16px] font-semibold tracking-tight text-white xs:block lg:hidden xl:block">
+            <span className="whitespace-nowrap font-display text-[16px] font-extrabold uppercase tracking-[-0.02em] text-white sm:text-[17px] lg:hidden xl:block">
               {profile.shortName}
             </span>
           </Link>
