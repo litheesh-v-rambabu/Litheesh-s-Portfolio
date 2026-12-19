@@ -55,7 +55,7 @@ import {
 // One place for the facts the hero, footer, command palette and SEO share.
 export const profile = {
   name: "Litheesh Velakaturi Rambabu",
-  shortName: "Litheesh V R",
+  shortName: "Litheesh Velakaturi",
   firstName: "Litheesh",
   role: "AI & ML Engineer",
   // Rotating words in the hero headline
