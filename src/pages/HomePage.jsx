@@ -1,22 +1,15 @@
-import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import Hero from "../components/Hero";
-import SectionHeader from "../components/ui/SectionHeader";
+import HomeHeader from "../components/home/HomeHeader";
+import CaseStudyCard from "../components/home/CaseStudyCard";
+import ProofStrip from "../components/home/ProofStrip";
+import HomeContact from "../components/home/HomeContact";
+import { Link } from "react-router-dom";
 import { IconArrowRight } from "../components/ui/Icons";
-import AboutSnapshot from "../components/sections/AboutSnapshot";
-import ExperienceTimeline from "../components/sections/ExperienceTimeline";
-import ProjectExplorer from "../components/sections/ProjectExplorer";
-import SkillsGrid from "../components/sections/SkillsGrid";
-import CredentialCard from "../components/sections/CredentialCard";
-import ContactCTA from "../components/sections/ContactCTA";
-import { projects, certifications, achievements } from "../constants";
+import { showcase, projects } from "../constants";
 
-// Projects shown on the home page, in this order. Edit the names to change them.
-const FEATURED = ["Multi-Agent RAG Platform for Support Operations", "Agent Flight Recorder", "SmartSnow"];
-
-const featured = FEATURED.map((n) => projects.find((p) => p.name === n)).filter(Boolean);
-
-// One scrolling page that previews everything, with a link to each full page.
+// Home page: intro → selected work as short case studies → where I've worked,
+// studied and been recognised → contact. The other pages hold the full detail.
 const HomePage = () => (
   <>
       <SEO
@@ -64,49 +57,40 @@ const HomePage = () => (
 
     <Hero />
 
-    <section id="about" className="container-x pt-28 sm:pt-36">
-      <SectionHeader index="01" eyebrow="About" title="Engineer first, researcher at heart." action={{ to: "/about", label: "More about me" }} />
-      <AboutSnapshot />
-    </section>
-
-    <section id="work" className="container-x pt-28 sm:pt-36">
-      <SectionHeader
-        index="02"
-        eyebrow="Selected work"
-        title="Things I've built"
-        description="A few favourites. Open any card for the full story, numbers and stack."
-        action={{ to: "/projects", label: `All ${projects.length} projects` }}
+    <section id="work" className="container-x py-20 sm:py-28">
+      <HomeHeader
+        label="Selected work"
+        title="Projects, told as problem, solution and impact"
+        description="Four projects I'd show first. Each card links to the code."
       />
-      <ProjectExplorer items={featured} showControls={false} />
-    </section>
-
-    <section id="experience" className="container-x pt-28 sm:pt-36">
-      <SectionHeader index="03" eyebrow="Experience" title="Where I've worked" action={{ to: "/experience", label: "Full timeline" }} />
-      <ExperienceTimeline compact limit={3} />
-    </section>
-
-    <section id="skills" className="container-x pt-28 sm:pt-36">
-      <SectionHeader index="04" eyebrow="Toolbox" title="Skills & stack" />
-      <SkillsGrid />
-    </section>
-
-    <section id="credentials" className="container-x pt-28 sm:pt-36">
-      <SectionHeader index="05" eyebrow="Credentials" title="Certifications & research" action={{ to: "/certifications", label: "All certifications" }} />
-      <div className="grid gap-5 md:grid-cols-3">
-        {[...achievements.slice(0, 1), ...certifications.slice(0, 2)].map((c, i) => (
-          <CredentialCard key={c.title} item={c} index={i} />
+      <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+        {showcase.map((p, i) => (
+          <CaseStudyCard key={p.name} project={p} index={i} />
         ))}
       </div>
-      <Link
-        to="/achievements"
-        className="group mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-teal transition-colors hover:text-white"
-      >
-        All achievements and publications
-        <IconArrowRight className="transition-transform group-hover:translate-x-1" />
-      </Link>
+      <div className="mt-10 text-center">
+        <Link to="/projects" className="btn-ghost h-12 px-6 text-[15px]">
+          See all {projects.length} projects <IconArrowRight width={17} height={17} />
+        </Link>
+      </div>
     </section>
 
-    <ContactCTA />
+    <section id="proof" className="container-x py-20 sm:py-28">
+      <HomeHeader
+        label="Experience & recognition"
+        title="Where I've worked and studied"
+      />
+      <ProofStrip />
+      <div className="mt-8">
+        <Link to="/experience" className="inline-flex items-center gap-1.5 text-[15px] font-medium text-violet hover:text-white">
+          Full experience <IconArrowRight width={16} height={16} />
+        </Link>
+      </div>
+    </section>
+
+    <section id="contact" className="container-x py-20 sm:py-28">
+      <HomeContact />
+    </section>
   </>
 );
 
