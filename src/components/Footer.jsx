@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { contacts, navLinks, profile } from "../constants";
-import HexagonCoreLogo from "./ui/Logo";
+import LogoMark from "./ui/Logo";
 import { contactIcon } from "./ui/Icons";
 
 const Footer = () => {
@@ -10,7 +10,7 @@ const Footer = () => {
       <div className="container-x grid gap-10 py-14 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Link to="/" className="flex items-center gap-2.5">
-            <HexagonCoreLogo size={36} />
+            <LogoMark size={36} />
             <span className="font-display text-[18px] font-extrabold uppercase tracking-[-0.02em] text-white">{profile.shortName}</span>
           </Link>
           <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-secondary">

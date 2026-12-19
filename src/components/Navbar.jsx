@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 
 import { navLinks, profile } from "../constants";
-import HexagonCoreLogo from "./ui/Logo";
+import LogoMark from "./ui/Logo";
 import { useCommandPalette } from "./ui/CommandPalette";
 import { IconSearch, IconMenu, IconClose, IconDownload, IconArrowRight } from "./ui/Icons";
 
@@ -45,7 +45,7 @@ const Navbar = () => {
         >
           {/* Brand */}
           <Link to="/" className="flex items-center gap-2.5 rounded-xl pr-2" aria-label={`${profile.shortName}, home`}>
-            <HexagonCoreLogo size={40} />
+            <LogoMark size={40} />
             <span className="whitespace-nowrap font-display text-[16px] font-extrabold uppercase tracking-[-0.02em] text-white sm:text-[17px]">
               {profile.shortName}
             </span>
