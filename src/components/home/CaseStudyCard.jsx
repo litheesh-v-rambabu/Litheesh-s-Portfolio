@@ -18,25 +18,25 @@ const CaseStudyCard = ({ project, index }) => (
       </div>
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-violet">{project.tag}</p>
-        <h3 className="mt-2 font-display text-[22px] font-bold leading-snug text-white">{project.name}</h3>
+        <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-violet">{project.tag}</p>
+        <h3 className="mt-2.5 font-display text-[24px] font-extrabold uppercase leading-[1] tracking-[-0.025em] text-white">{project.name}</h3>
 
         <dl className="mt-5 space-y-4 text-[15px] leading-relaxed">
           <div>
-            <dt className="text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">Problem</dt>
+            <dt className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-muted">Problem</dt>
             <dd className="mt-1 text-secondary">{project.problem}</dd>
           </div>
           <div>
-            <dt className="text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">Solution</dt>
+            <dt className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-muted">Solution</dt>
             <dd className="mt-1 text-secondary">{project.solution}</dd>
           </div>
           <div>
-            <dt className="text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">Impact</dt>
+            <dt className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-muted">Impact</dt>
             <dd className="mt-2">
               <ul className="grid gap-2 sm:grid-cols-2">
                 {project.impact.map((m) => (
                   <li key={m.text} className="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-3">
-                    <strong className="block font-display text-[20px] font-bold text-white">{m.metric}</strong>
+                    <strong className="block font-display text-[22px] font-extrabold tracking-[-0.02em] text-white">{m.metric}</strong>
                     <span className="text-[13px] leading-snug text-secondary">{m.text}</span>
                   </li>
                 ))}

@@ -20,8 +20,8 @@ const HomeContact = () => {
 
   return (
     <Reveal className="rounded-3xl border border-white/10 bg-surface/80 px-6 py-12 text-center sm:px-12 sm:py-16">
-      <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-violet">Contact</p>
-      <h2 className="mx-auto mt-3 max-w-2xl font-display text-[30px] font-bold leading-tight tracking-tight text-white sm:text-[40px]">
+      <p className="font-mono text-[12.5px] uppercase tracking-[0.14em] text-white/70">Contact</p>
+      <h2 className="mx-auto mt-4 max-w-3xl font-display text-[32px] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] text-white sm:text-[46px]">
         Hiring for AI, ML or forward deployed work? Let's talk.
       </h2>
       <p className="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-secondary">

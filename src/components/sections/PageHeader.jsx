@@ -10,7 +10,7 @@ const PageHeader = ({ eyebrow, title, description, children }) => (
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.06 }}
-      className="mt-3 max-w-3xl font-display text-[40px] font-bold leading-[1.05] tracking-tight text-white sm:text-[60px]"
+      className="mt-4 max-w-4xl font-display text-[40px] font-extrabold uppercase leading-[0.95] tracking-[-0.035em] text-white sm:text-[64px]"
     >
       {title}
     </motion.h1>

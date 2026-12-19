@@ -15,9 +15,9 @@ const ProofStrip = () => (
           {p.logo ? (
             <img src={p.logo} alt={p.name} className="h-8 w-auto object-contain opacity-80" loading="lazy" />
           ) : (
-            <span className="font-display text-[16px] font-semibold leading-tight text-white/90">{p.name}</span>
+            <span className="font-display text-[17px] font-extrabold uppercase leading-tight tracking-[-0.02em] text-white/90">{p.name}</span>
           )}
-          <span className="mt-1.5 text-[12px] text-muted">{p.note}</span>
+          <span className="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">{p.note}</span>
         </li>
       ))}
     </Reveal>
