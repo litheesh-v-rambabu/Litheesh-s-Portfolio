@@ -61,7 +61,7 @@ const ProjectExplorer = ({ items = projects, showControls = true, limit }) => {
                 role="tab"
                 aria-selected={filter === f.id}
                 onClick={() => setFilter(f.id)}
-                className={`relative rounded-lg px-4 py-2 text-[13.5px] font-medium transition-colors ${
+                className={`relative rounded-lg px-4 py-2 font-mono text-[12px] uppercase tracking-[0.08em] transition-colors ${
                   filter === f.id ? "text-white" : "text-secondary hover:text-white"
                 }`}
               >

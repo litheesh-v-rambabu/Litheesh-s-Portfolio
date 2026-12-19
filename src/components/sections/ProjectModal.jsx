@@ -34,7 +34,7 @@ const ProjectModal = ({ project, onClose }) => {
         exit={{ y: 40, opacity: 0 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         onMouseDown={(e) => e.stopPropagation()}
-        className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-white/10 bg-[#0b0d18] sm:rounded-3xl"
+        className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-white/10 bg-[#131318] sm:rounded-3xl"
       >
         {project.image && (
           <img src={project.image} alt="" className="h-52 w-full object-cover object-top sm:h-64" />
@@ -60,7 +60,7 @@ const ProjectModal = ({ project, onClose }) => {
             <div className="mt-6 grid grid-cols-3 gap-3">
               {project.metrics.map((m) => (
                 <div key={m.label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-center">
-                  <p className="font-display text-[20px] font-bold" style={{ color: m.color }}>{m.value}</p>
+                  <p className="font-display text-[20px] font-bold text-white">{m.value}</p>
                   <p className="mt-1 text-[11.5px] text-secondary">{m.label}</p>
                 </div>
               ))}

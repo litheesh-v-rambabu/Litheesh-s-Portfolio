@@ -1,34 +1,29 @@
-// The site's hexagon "L" mark, drawn as plain geometry: a crisp hexagon and a
-// stroked L, with no blur filters or animation so it stays sharp at any size.
-const HexagonCoreLogo = ({ size = 40, className = "" }) => (
+// The site's mark: a command prompt holding the letter L and a blinking
+// cursor, like an agent waiting for its next task. Amber, so it stands out
+// against the violet site. The cursor blink is pure CSS (.logo-cursor in
+// index.css) and stops for people who prefer reduced motion.
+const AMBER = "#ffb020";
+
+const LogoMark = ({ size = 40, className = "", animated = true }) => (
   <svg
     width={size}
     height={size}
-    viewBox="0 0 40 40"
+    viewBox="0 0 64 64"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
-    role="img"
     aria-hidden="true"
     shapeRendering="geometricPrecision"
   >
-    {/* Hexagon */}
-    <path
-      d="M20 2.5 L35.2 11.25 V28.75 L20 37.5 L4.8 28.75 V11.25 Z"
-      fill="#130e06"
-      stroke="#f5a524"
-      strokeWidth="2"
-      strokeLinejoin="round"
-    />
+    {/* Tile */}
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="#131318" stroke={AMBER} strokeOpacity="0.35" strokeWidth="1.5" />
+    {/* Prompt chevron */}
+    <path d="M12 24 L18 30 L12 36" stroke="#ffffff" strokeOpacity="0.6" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
     {/* L */}
-    <path
-      d="M16.5 12 V27.5 H26"
-      stroke="#fbbf24"
-      strokeWidth="3.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
+    <path d="M26 18 V44 H40" stroke={AMBER} strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+    {/* Cursor */}
+    <rect className={animated ? "logo-cursor" : undefined} x="45" y="37.5" width="7.5" height="6.5" rx="1.2" fill={AMBER} />
   </svg>
 );
 
-export default HexagonCoreLogo;
+export default LogoMark;
