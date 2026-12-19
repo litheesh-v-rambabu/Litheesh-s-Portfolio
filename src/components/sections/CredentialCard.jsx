@@ -1,26 +1,17 @@
 import Reveal from "../ui/Reveal";
-import { IconArrowUpRight } from "../ui/Icons";
+import { IconArrowUpRight, IconAward } from "../ui/Icons";
 
-// One certification or achievement. Uses the entry's own accent colour.
+// One certification or achievement.
 const CredentialCard = ({ item, index = 0 }) => (
   <Reveal delay={Math.min(index, 6) * 0.05} className="h-full">
     <article className="card card-hover relative flex h-full flex-col overflow-hidden p-5 sm:p-6">
-      <span
-        aria-hidden
-        className="absolute -right-10 -top-10 h-32 w-32 rounded-full blur-3xl"
-        style={{ background: `${"#8b7cff"}33` }}
-      />
       <div className="flex items-start gap-4">
-        <span
-          className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-[22px]"
-          style={{ background: `${"#8b7cff"}1a`, border: `1px solid ${"#8b7cff"}40` }}
-          aria-hidden
-        >
-          {item.icon}
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-violet/30 bg-violet/10 text-violet" aria-hidden>
+          <IconAward width={20} height={20} />
         </span>
         <div className="min-w-0">
-          <p className="font-mono text-[11.5px] text-muted">{item.date}</p>
-          <h3 className="mt-1 font-display text-[17px] font-semibold leading-snug text-white">{item.title}</h3>
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">{item.date}</p>
+          <h3 className="mt-1.5 font-display text-[18px] font-bold leading-snug tracking-[-0.01em] text-white">{item.title}</h3>
           <p className="mt-1 text-[13px] text-secondary line-clamp-2">{item.subtitle}</p>
         </div>
       </div>

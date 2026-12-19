@@ -67,8 +67,8 @@ export const profile = {
   email: "vrlitheesh2002@gmail.com",
   github: "https://github.com/litheesh-v-rambabu",
   linkedin: "https://www.linkedin.com/in/litheesh-rambabu",
-  // Put the resume PDF in /public and set the path, e.g. "/Litheesh_Resume.pdf"
-  resumeUrl: null,
+  // Resume PDF in /public. Set to null to hide every resume button.
+  resumeUrl: "/Litheesh_Resume.pdf",
   education: [
     {
       degree: "M.S. in Engineering Science (Artificial Intelligence)",
@@ -86,7 +86,7 @@ export const profile = {
 // ─── HOME PAGE ───────────────────────────────────────────────────────────────
 // Everything below in this block is used by the home page only.
 
-// Resume PDF in /public, linked from the home page intro and contact section.
+// Resume PDF link used on the home page (same file as profile.resumeUrl).
 export const resumePdf = "/Litheesh_Resume.pdf";
 
 // Top projects for the home page, written as short case studies:

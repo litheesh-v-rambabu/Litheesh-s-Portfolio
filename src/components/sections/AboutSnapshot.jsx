@@ -42,11 +42,11 @@ const AboutSnapshot = ({ full = false }) => (
         const Icon = focusIcon[f.icon] || IconSpark;
         return (
           <Reveal key={f.title} delay={0.08 * i} className="card card-hover flex gap-4 p-5">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-teal/20 to-violet/20 text-teal ring-1 ring-white/10">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-violet/30 bg-violet/10 text-violet">
               <Icon width={20} height={20} />
             </span>
             <div>
-              <h3 className="font-display text-[17px] font-semibold text-white">{f.title}</h3>
+              <h3 className="font-display text-[18px] font-bold uppercase tracking-[-0.02em] text-white">{f.title}</h3>
               <p className="mt-1 text-[14px] leading-relaxed text-secondary">{f.description}</p>
             </div>
           </Reveal>

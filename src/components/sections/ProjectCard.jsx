@@ -53,7 +53,7 @@ const ProjectCard = ({ project, onOpen, index = 0 }) => {
 
         {/* Body */}
         <div className="flex flex-1 flex-col p-5">
-          <h3 className="flex items-start justify-between gap-3 font-display text-[18px] font-semibold leading-snug text-white">
+          <h3 className="flex items-start justify-between gap-3 font-display text-[19px] font-bold leading-snug tracking-[-0.01em] text-white">
             {project.name}
             <IconArrowUpRight className="mt-1 shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-teal" />
           </h3>
