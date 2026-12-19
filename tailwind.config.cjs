@@ -5,14 +5,14 @@ module.exports = {
     extend: {
       colors: {
         // Base surfaces
-        primary: "#050816",
-        surface: "#100d25",
+        primary: "#0a0a0f",
+        surface: "#131318",
         // Text
-        secondary: "#aaa6c3",
-        muted: "#716c8f",
+        secondary: "#a1a1aa",
+        muted: "#71717a",
         // Brand
-        teal: { DEFAULT: "#2ee6c5", 600: "#00cea8" },
-        violet: { DEFAULT: "#915eff", 600: "#804dee" },
+        teal: { DEFAULT: "#8b7cff", 600: "#6a5ae0" },
+        violet: { DEFAULT: "#8b7cff", 600: "#6a5ae0" },
         // Legacy names kept so older components still compile
         tertiary: "#151030",
         "black-100": "#100d25",
