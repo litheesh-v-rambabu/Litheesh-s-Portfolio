@@ -59,7 +59,7 @@ const Navbar = () => {
                   to={l.path}
                   end={l.path === "/"}
                   className={({ isActive }) =>
-                    `relative z-10 block rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors xl:px-3.5 ${
+                    `relative z-10 block rounded-lg px-2.5 py-2 font-mono text-[12px] uppercase tracking-[0.08em] transition-colors xl:px-3 ${
                       isActive ? "text-white" : "text-secondary hover:text-white"
                     }`
                   }

@@ -26,19 +26,19 @@ const Hero = () => (
 
     <div className="container-x grid w-full items-center gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
       <div>
-        <motion.p {...fade(0.05)} className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.06] px-3 py-1.5 text-[13px] font-medium text-emerald-300">
+        <motion.p {...fade(0.05)} className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.06] px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.12em] text-emerald-300">
           <span className="h-2 w-2 rounded-full bg-emerald-400" />
           {profile.availability}
         </motion.p>
 
         <motion.h1
           {...fade(0.1)}
-          className="mt-6 font-display text-[40px] font-bold leading-[1.05] tracking-tight text-white sm:text-[56px] lg:text-[64px]"
+          className="mt-7 font-display text-[44px] font-extrabold uppercase leading-[0.92] tracking-[-0.04em] text-white sm:text-[60px] lg:text-[68px]"
         >
           {profile.name}
         </motion.h1>
 
-        <motion.p {...fade(0.16)} className="mt-4 font-display text-[22px] font-semibold text-violet sm:text-[28px]">
+        <motion.p {...fade(0.16)} className="mt-5 font-mono text-[14px] uppercase tracking-[0.14em] text-white/80 sm:text-[16px]">
           {profile.role}
         </motion.p>
 
@@ -67,7 +67,7 @@ const Hero = () => (
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid h-11 w-11 place-items-center rounded-xl transition-colors hover:bg-white/5 hover:text-white">
             <IconLinkedin width={20} height={20} />
           </a>
-          <span className="ml-3 inline-flex items-center gap-1.5 text-[14px]">
+          <span className="ml-3 inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.12em]">
             <IconPin width={15} height={15} /> {profile.location}
           </span>
         </motion.div>
