@@ -44,9 +44,9 @@ const Navbar = () => {
           }`}
         >
           {/* Brand */}
-          <Link to="/" className="flex items-center gap-2.5 rounded-xl pr-2" aria-label={`${profile.shortName}, home`}>
-            <LogoMark size={40} />
-            <span className="whitespace-nowrap font-display text-[16px] font-extrabold uppercase tracking-[-0.02em] text-white sm:text-[17px]">
+          <Link to="/" className="flex min-w-0 items-center gap-2 rounded-xl pr-2 sm:gap-2.5" aria-label={`${profile.shortName}, home`}>
+            <LogoMark size={40} className="h-9 w-9 shrink-0 sm:h-10 sm:w-10" />
+            <span className="whitespace-nowrap font-display text-[14px] font-extrabold uppercase tracking-[-0.02em] text-white xs:text-[16px] sm:text-[17px]">
               {profile.shortName}
             </span>
           </Link>
@@ -85,7 +85,7 @@ const Navbar = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={openPalette}
-              className="flex h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 text-[13px] text-secondary transition-colors hover:border-white/25 hover:text-white"
+              className="hidden h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 text-[13px] text-secondary transition-colors hover:border-white/25 hover:text-white xs:flex"
               aria-label="Search the site"
             >
               <IconSearch width={16} height={16} />
@@ -157,6 +157,15 @@ const Navbar = () => {
                 ))}
               </ul>
               <div className="flex flex-col gap-3">
+                <button
+                  onClick={() => {
+                    setOpen(false);
+                    openPalette();
+                  }}
+                  className="btn-ghost h-12"
+                >
+                  <IconSearch width={16} height={16} /> Search the site
+                </button>
                 <p className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.1em] text-secondary">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse-dot" />
                   {profile.availability}
