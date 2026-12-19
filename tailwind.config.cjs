@@ -5,14 +5,14 @@ module.exports = {
     extend: {
       colors: {
         // Base surfaces
-        primary: "#05060d",
-        surface: "#0b0d18",
+        primary: "#0a0a0f",
+        surface: "#131318",
         // Text
-        secondary: "#a1a1b5",
-        muted: "#6b6f86",
+        secondary: "#a1a1aa",
+        muted: "#71717a",
         // Brand
-        teal: { DEFAULT: "#2ee6c5", 600: "#00cea8" },
-        violet: { DEFAULT: "#a879ff", 600: "#8b5cf6" },
+        teal: { DEFAULT: "#8b7cff", 600: "#6a5ae0" },
+        violet: { DEFAULT: "#8b7cff", 600: "#6a5ae0" },
         // Legacy names kept so older components still compile
         tertiary: "#151030",
         "black-100": "#100d25",
@@ -21,7 +21,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["'Space Grotesk'", "Inter", "system-ui", "sans-serif"],
+        display: ["'Inter Tight'", "Inter", "system-ui", "sans-serif"],
         mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
       },
       boxShadow: {

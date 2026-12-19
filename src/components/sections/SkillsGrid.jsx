@@ -1,7 +1,7 @@
 import Reveal from "../ui/Reveal";
 import { skillGroups } from "../../constants";
 
-const tints = ["text-teal", "text-violet", "text-sky-300", "text-fuchsia-300"];
+const tints = ["text-violet"];
 
 // Skills grouped by area, as readable chips (replaces the old 3D icon balls).
 const SkillsGrid = () => (

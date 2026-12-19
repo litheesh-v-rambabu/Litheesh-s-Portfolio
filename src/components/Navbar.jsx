@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 
 import { navLinks, profile } from "../constants";
-import HexagonCoreLogo from "./ui/Logo";
+import LogoMark from "./ui/Logo";
 import { useCommandPalette } from "./ui/CommandPalette";
 import { IconSearch, IconMenu, IconClose, IconDownload, IconArrowRight } from "./ui/Icons";
 
@@ -44,22 +44,22 @@ const Navbar = () => {
           }`}
         >
           {/* Brand */}
-          <Link to="/" className="flex items-center gap-2.5 rounded-xl pr-2" aria-label={`${profile.shortName}, home`}>
-            <HexagonCoreLogo size={40} />
-            <span className="hidden font-display text-[16px] font-semibold tracking-tight text-white xs:block lg:hidden xl:block">
+          <Link to="/" className="flex min-w-0 items-center gap-2 rounded-xl pr-2 sm:gap-2.5" aria-label={`${profile.shortName}, home`}>
+            <LogoMark size={40} className="h-9 w-9 shrink-0 sm:h-10 sm:w-10" />
+            <span className="whitespace-nowrap font-display text-[14px] font-extrabold uppercase tracking-[-0.02em] text-white xs:text-[16px] sm:text-[17px]">
               {profile.shortName}
             </span>
           </Link>
 
           {/* Desktop links with a sliding active pill */}
-          <ul className="hidden items-center gap-1 rounded-xl p-1 lg:flex">
+          <ul className="hidden items-center gap-1 rounded-xl p-1 xl:flex">
             {navLinks.map((l) => (
               <li key={l.path} className="relative">
                 <NavLink
                   to={l.path}
                   end={l.path === "/"}
                   className={({ isActive }) =>
-                    `relative z-10 block rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors xl:px-3.5 ${
+                    `relative z-10 block rounded-lg px-3 py-2 font-mono text-[12px] uppercase tracking-[0.08em] transition-colors ${
                       isActive ? "text-white" : "text-secondary hover:text-white"
                     }`
                   }
@@ -85,16 +85,16 @@ const Navbar = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={openPalette}
-              className="flex h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 text-[13px] text-secondary transition-colors hover:border-white/25 hover:text-white"
+              className="hidden h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 text-[13px] text-secondary transition-colors hover:border-white/25 hover:text-white xs:flex"
               aria-label="Search the site"
             >
               <IconSearch width={16} height={16} />
-              <span className="hidden md:inline lg:hidden xl:inline">Search</span>
-              <span className="kbd hidden md:inline-flex lg:hidden xl:inline-flex">{isMac ? "⌘K" : "Ctrl K"}</span>
+              <span className="hidden md:inline xl:hidden 2xl:inline">Search</span>
+              <span className="kbd hidden md:inline-flex xl:hidden 2xl:inline-flex">{isMac ? "⌘K" : "Ctrl K"}</span>
             </button>
 
             {profile.resumeUrl ? (
-              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-primary hidden h-10 px-4 sm:inline-flex">
+              <a href={profile.resumeUrl} download className="btn-primary hidden h-10 px-4 sm:inline-flex">
                 <IconDownload width={16} height={16} /> Resume
               </a>
             ) : (
@@ -105,7 +105,7 @@ const Navbar = () => {
 
             <button
               onClick={() => setOpen((v) => !v)}
-              className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-white lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-white xl:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
             >
@@ -119,7 +119,7 @@ const Navbar = () => {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-40 bg-primary/95 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-40 bg-primary/95 backdrop-blur-xl xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -138,7 +138,7 @@ const Navbar = () => {
                       to={l.path}
                       end={l.path === "/"}
                       className={({ isActive }) =>
-                        `flex items-center justify-between py-4 font-display text-[28px] font-semibold ${
+                        `flex items-center justify-between py-4 font-display text-[30px] font-extrabold uppercase tracking-[-0.03em] ${
                           isActive ? "text-white" : "text-secondary"
                         }`
                       }
@@ -149,7 +149,7 @@ const Navbar = () => {
                             <span className="mr-3 font-mono text-[12px] text-muted">0{i + 1}</span>
                             {l.title}
                           </span>
-                          {isActive && <span className="h-2 w-2 rounded-full bg-teal" />}
+                          {isActive && <span className="h-2.5 w-2.5 rounded-full bg-violet" />}
                         </>
                       )}
                     </NavLink>
@@ -157,12 +157,21 @@ const Navbar = () => {
                 ))}
               </ul>
               <div className="flex flex-col gap-3">
-                <p className="flex items-center gap-2 text-[13px] text-secondary">
+                <button
+                  onClick={() => {
+                    setOpen(false);
+                    openPalette();
+                  }}
+                  className="btn-ghost h-12"
+                >
+                  <IconSearch width={16} height={16} /> Search the site
+                </button>
+                <p className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.1em] text-secondary">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse-dot" />
                   {profile.availability}
                 </p>
                 {profile.resumeUrl && (
-                  <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                  <a href={profile.resumeUrl} download className="btn-primary h-12">
                     <IconDownload width={16} height={16} /> Download resume
                   </a>
                 )}
