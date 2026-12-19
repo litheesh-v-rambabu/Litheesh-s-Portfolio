@@ -174,15 +174,11 @@ body {
 
 /* ── Respect reduced motion ───────────────────────────────────────────────── */
 /* ── Logo cursor blink (components/ui/Logo.jsx) ──────────────────────────── */
-.logo-spark {
-  opacity: 0;
-  animation: logo-spark 2.4s linear infinite;
+.logo-cursor {
+  animation: logo-cursor 1.1s steps(1) infinite;
 }
-@keyframes logo-spark {
-  0% { stroke-dashoffset: 12; opacity: 0; }
-  8% { opacity: 1; }
-  80% { stroke-dashoffset: -88; opacity: 1; }
-  100% { stroke-dashoffset: -88; opacity: 0; }
+@keyframes logo-cursor {
+  50% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
