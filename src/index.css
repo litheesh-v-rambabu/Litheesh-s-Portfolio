@@ -66,7 +66,7 @@ body {
   }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-medium text-secondary;
+    @apply inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-secondary;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--line);
   }

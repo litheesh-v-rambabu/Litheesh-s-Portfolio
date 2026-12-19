@@ -11,10 +11,10 @@ const Footer = () => {
         <div>
           <Link to="/" className="flex items-center gap-2.5">
             <HexagonCoreLogo size={36} />
-            <span className="font-display text-[17px] font-semibold text-white">{profile.shortName}</span>
+            <span className="font-display text-[18px] font-extrabold uppercase tracking-[-0.02em] text-white">{profile.shortName}</span>
           </Link>
           <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-secondary">
-            {profile.role} in {profile.location}. Building LLM, vision and ML systems that ship.
+            {profile.role} in {profile.location}. I build LLM agents, RAG systems and forecasting models that ship.
           </p>
           <div className="mt-5 flex gap-1">
             {socials.map((s) => {
@@ -36,7 +36,7 @@ const Footer = () => {
         </div>
 
         <nav aria-label="Footer">
-          <h3 className="font-mono text-[11.5px] uppercase tracking-[0.18em] text-muted">Explore</h3>
+          <h3 className="font-mono text-[11.5px] uppercase tracking-[0.16em] text-muted">Explore</h3>
           <ul className="mt-4 grid grid-cols-2 gap-2 text-[14px] sm:grid-cols-1">
             {navLinks.map((l) => (
               <li key={l.path}>
@@ -49,12 +49,12 @@ const Footer = () => {
         </nav>
 
         <div>
-          <h3 className="font-mono text-[11.5px] uppercase tracking-[0.18em] text-muted">Say hello</h3>
-          <a href={`mailto:${profile.email}`} className="mt-4 block break-all text-[14px] text-white hover:text-teal">
+          <h3 className="font-mono text-[11.5px] uppercase tracking-[0.16em] text-muted">Say hello</h3>
+          <a href={`mailto:${profile.email}`} className="mt-4 block break-all text-[15px] font-medium text-white hover:text-violet">
             {profile.email}
           </a>
           {profile.resumeUrl && (
-            <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="mt-2 block text-[14px] text-secondary hover:text-white">
+            <a href={profile.resumeUrl} download className="mt-2 block text-[14px] text-secondary hover:text-white">
               Download resume
             </a>
           )}
@@ -64,7 +64,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="border-t border-white/[0.06]">
-        <p className="container-x py-6 text-[12.5px] text-muted">
+        <p className="container-x py-6 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
           © {new Date().getFullYear()} {profile.name}. Built with React, Tailwind and Framer Motion.
         </p>
       </div>

@@ -94,7 +94,7 @@ const Navbar = () => {
             </button>
 
             {profile.resumeUrl ? (
-              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-primary hidden h-10 px-4 sm:inline-flex">
+              <a href={profile.resumeUrl} download className="btn-primary hidden h-10 px-4 sm:inline-flex">
                 <IconDownload width={16} height={16} /> Resume
               </a>
             ) : (
@@ -138,7 +138,7 @@ const Navbar = () => {
                       to={l.path}
                       end={l.path === "/"}
                       className={({ isActive }) =>
-                        `flex items-center justify-between py-4 font-display text-[28px] font-semibold ${
+                        `flex items-center justify-between py-4 font-display text-[30px] font-extrabold uppercase tracking-[-0.03em] ${
                           isActive ? "text-white" : "text-secondary"
                         }`
                       }
@@ -149,7 +149,7 @@ const Navbar = () => {
                             <span className="mr-3 font-mono text-[12px] text-muted">0{i + 1}</span>
                             {l.title}
                           </span>
-                          {isActive && <span className="h-2 w-2 rounded-full bg-teal" />}
+                          {isActive && <span className="h-2.5 w-2.5 rounded-full bg-violet" />}
                         </>
                       )}
                     </NavLink>
@@ -157,12 +157,12 @@ const Navbar = () => {
                 ))}
               </ul>
               <div className="flex flex-col gap-3">
-                <p className="flex items-center gap-2 text-[13px] text-secondary">
+                <p className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.1em] text-secondary">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse-dot" />
                   {profile.availability}
                 </p>
                 {profile.resumeUrl && (
-                  <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                  <a href={profile.resumeUrl} download className="btn-primary h-12">
                     <IconDownload width={16} height={16} /> Download resume
                   </a>
                 )}
