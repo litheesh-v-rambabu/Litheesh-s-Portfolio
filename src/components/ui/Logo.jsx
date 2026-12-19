@@ -1,10 +1,9 @@
+// The site's mark: a command prompt holding the letter L and a blinking
+// cursor, like an agent waiting for its next task. Amber, so it stands out
+// against the violet site. The cursor blink is pure CSS (.logo-cursor in
+// index.css) and stops for people who prefer reduced motion.
 const AMBER = "#ffb020";
 
-/*
- * Neuron logo (option B, picked by Litheesh): the L is one neuron.
- * Dendrites branch from the cell body at the top, a signal travels
- * down and along the L, and two outputs fan out at the end.
- */
 const LogoMark = ({ size = 40, className = "", animated = true }) => (
   <svg
     width={size}
@@ -16,31 +15,14 @@ const LogoMark = ({ size = 40, className = "", animated = true }) => (
     aria-hidden="true"
     shapeRendering="geometricPrecision"
   >
+    {/* Tile */}
     <rect x="2" y="2" width="60" height="60" rx="16" fill="#131318" stroke={AMBER} strokeOpacity="0.35" strokeWidth="1.5" />
-    <g stroke={AMBER} strokeWidth="2.6" strokeLinecap="round" strokeOpacity="0.8">
-      <path d="M22 16 L14.5 9.5" />
-      <path d="M22 16 L22 7.5" />
-      <path d="M22 16 L29.5 9.5" />
-      <path d="M46 46 L52 40" />
-      <path d="M46 46 L52 52" />
-    </g>
-    <path d="M22 16 V46 H46" stroke={AMBER} strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
-    {animated && (
-      <path
-        className="logo-spark"
-        d="M22 16 V46 H46"
-        pathLength="100"
-        stroke="#fff7e0"
-        strokeWidth="5.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeDasharray="12 200"
-        strokeDashoffset="12"
-      />
-    )}
-    <circle cx="22" cy="16" r="5" fill={AMBER} />
-    <circle cx="52" cy="40" r="2.6" fill="#ffffff" />
-    <circle cx="52" cy="52" r="2.6" fill="#ffffff" />
+    {/* Prompt chevron */}
+    <path d="M12 24 L18 30 L12 36" stroke="#ffffff" strokeOpacity="0.6" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    {/* L */}
+    <path d="M26 18 V44 H40" stroke={AMBER} strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+    {/* Cursor */}
+    <rect className={animated ? "logo-cursor" : undefined} x="45" y="37.5" width="7.5" height="6.5" rx="1.2" fill={AMBER} />
   </svg>
 );
 
