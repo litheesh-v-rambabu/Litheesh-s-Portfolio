@@ -8,12 +8,12 @@ const CredentialCard = ({ item, index = 0 }) => (
       <span
         aria-hidden
         className="absolute -right-10 -top-10 h-32 w-32 rounded-full blur-3xl"
-        style={{ background: `${item.color || "#2ee6c5"}33` }}
+        style={{ background: `${"#8b7cff"}33` }}
       />
       <div className="flex items-start gap-4">
         <span
           className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-[22px]"
-          style={{ background: `${item.color || "#2ee6c5"}1a`, border: `1px solid ${item.color || "#2ee6c5"}40` }}
+          style={{ background: `${"#8b7cff"}1a`, border: `1px solid ${"#8b7cff"}40` }}
           aria-hidden
         >
           {item.icon}

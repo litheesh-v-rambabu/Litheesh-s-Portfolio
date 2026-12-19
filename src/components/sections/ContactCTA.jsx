@@ -20,7 +20,7 @@ const ContactCTA = () => {
   return (
     <Reveal className="container-x py-20 sm:py-28">
       <div className="gradient-border relative overflow-hidden rounded-[28px] bg-surface/80 px-6 py-12 text-center sm:px-12 sm:py-16">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(46,230,197,0.16),transparent_60%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,124,255,0.16),transparent_60%)]" />
         <div className="relative">
           <p className="eyebrow">What's next</p>
           <h2 className="heading mx-auto mt-3 max-w-2xl">Have a role or a project in mind? Let's talk.</h2>
