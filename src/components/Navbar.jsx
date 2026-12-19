@@ -46,20 +46,20 @@ const Navbar = () => {
           {/* Brand */}
           <Link to="/" className="flex items-center gap-2.5 rounded-xl pr-2" aria-label={`${profile.shortName}, home`}>
             <HexagonCoreLogo size={40} />
-            <span className="whitespace-nowrap font-display text-[16px] font-extrabold uppercase tracking-[-0.02em] text-white sm:text-[17px] lg:hidden xl:block">
+            <span className="whitespace-nowrap font-display text-[16px] font-extrabold uppercase tracking-[-0.02em] text-white sm:text-[17px]">
               {profile.shortName}
             </span>
           </Link>
 
           {/* Desktop links with a sliding active pill */}
-          <ul className="hidden items-center gap-1 rounded-xl p-1 lg:flex">
+          <ul className="hidden items-center gap-1 rounded-xl p-1 xl:flex">
             {navLinks.map((l) => (
               <li key={l.path} className="relative">
                 <NavLink
                   to={l.path}
                   end={l.path === "/"}
                   className={({ isActive }) =>
-                    `relative z-10 block rounded-lg px-2.5 py-2 font-mono text-[12px] uppercase tracking-[0.08em] transition-colors xl:px-3 ${
+                    `relative z-10 block rounded-lg px-3 py-2 font-mono text-[12px] uppercase tracking-[0.08em] transition-colors ${
                       isActive ? "text-white" : "text-secondary hover:text-white"
                     }`
                   }
@@ -89,8 +89,8 @@ const Navbar = () => {
               aria-label="Search the site"
             >
               <IconSearch width={16} height={16} />
-              <span className="hidden md:inline lg:hidden xl:inline">Search</span>
-              <span className="kbd hidden md:inline-flex lg:hidden xl:inline-flex">{isMac ? "⌘K" : "Ctrl K"}</span>
+              <span className="hidden md:inline xl:hidden 2xl:inline">Search</span>
+              <span className="kbd hidden md:inline-flex xl:hidden 2xl:inline-flex">{isMac ? "⌘K" : "Ctrl K"}</span>
             </button>
 
             {profile.resumeUrl ? (
@@ -105,7 +105,7 @@ const Navbar = () => {
 
             <button
               onClick={() => setOpen((v) => !v)}
-              className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-white lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-white xl:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
             >
@@ -119,7 +119,7 @@ const Navbar = () => {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-40 bg-primary/95 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-40 bg-primary/95 backdrop-blur-xl xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
