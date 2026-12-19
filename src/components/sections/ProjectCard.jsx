@@ -3,7 +3,7 @@ import { IconArrowUpRight, IconGithub } from "../ui/Icons";
 
 const accents = {
   aiml: { from: "from-teal/25", to: "to-violet/25", text: "text-teal", label: "AI / ML" },
-  web: { from: "from-sky-400/25", to: "to-fuchsia-400/20", text: "text-sky-300", label: "Web" },
+  web: { from: "from-violet/20", to: "to-white/5", text: "text-violet", label: "Web" },
 };
 
 // A project tile. AI/ML projects lead with their metrics; web projects lead
@@ -40,7 +40,7 @@ const ProjectCard = ({ project, onOpen, index = 0 }) => {
             <div className="absolute inset-x-4 bottom-4 flex gap-2">
               {project.metrics.slice(0, 3).map((m) => (
                 <div key={m.label} className="min-w-0 flex-1 rounded-xl border border-white/10 bg-primary/70 px-2.5 py-2 backdrop-blur">
-                  <p className="truncate font-display text-[17px] font-bold leading-none" style={{ color: m.color }}>
+                  <p className="truncate font-display text-[17px] font-bold leading-none text-white">
                     {m.value}
                   </p>
                   <p className="mt-1 truncate text-[10.5px] text-secondary">{m.label}</p>
@@ -53,7 +53,7 @@ const ProjectCard = ({ project, onOpen, index = 0 }) => {
 
         {/* Body */}
         <div className="flex flex-1 flex-col p-5">
-          <h3 className="flex items-start justify-between gap-3 font-display text-[18px] font-semibold leading-snug text-white">
+          <h3 className="flex items-start justify-between gap-3 font-display text-[19px] font-bold leading-snug tracking-[-0.01em] text-white">
             {project.name}
             <IconArrowUpRight className="mt-1 shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-teal" />
           </h3>

@@ -55,7 +55,7 @@ import {
 // One place for the facts the hero, footer, command palette and SEO share.
 export const profile = {
   name: "Litheesh Velakaturi Rambabu",
-  shortName: "Litheesh V R",
+  shortName: "Litheesh Velakaturi",
   firstName: "Litheesh",
   role: "AI & ML Engineer",
   // Rotating words in the hero headline
@@ -67,8 +67,8 @@ export const profile = {
   email: "vrlitheesh2002@gmail.com",
   github: "https://github.com/litheesh-v-rambabu",
   linkedin: "https://www.linkedin.com/in/litheesh-rambabu",
-  // Put the resume PDF in /public and set the path, e.g. "/Litheesh_Resume.pdf"
-  resumeUrl: null,
+  // Resume PDF in /public. Set to null to hide every resume button.
+  resumeUrl: "/Litheesh_Resume.pdf",
   education: [
     {
       degree: "M.S. in Engineering Science (Artificial Intelligence)",
@@ -82,6 +82,98 @@ export const profile = {
     },
   ],
 };
+
+// ─── HOME PAGE ───────────────────────────────────────────────────────────────
+// Everything below in this block is used by the home page only.
+
+// Resume PDF link used on the home page (same file as profile.resumeUrl).
+export const resumePdf = "/Litheesh_Resume.pdf";
+
+// Top projects for the home page, written as short case studies:
+// problem → solution → impact. Keep this to 3–5 entries.
+//   metric: the bold number; text: what it measured
+//   pipeline: steps for the small architecture diagram on the card
+//   demo: a live demo link, shown only when set
+export const showcase = [
+  {
+    name: "Multi-Agent RAG Platform",
+    tag: "LLM agents · RAG",
+    problem: "Support teams relied on direct LLM calls that made things up, cost too much and broke under load.",
+    solution: "LangGraph routes each ticket to RAG, extraction and triage agents behind FastAPI services, with Chroma/FAISS retrieval, re-ranking, a QLoRA classifier and CI that scores answers with an LLM judge.",
+    impact: [
+      { metric: "68% → 87%", text: "precision@k" },
+      { metric: "−48%", text: "hallucinations" },
+      { metric: "−93%", text: "inference cost" },
+      { metric: "99.2%", text: "uptime at 30K+ requests a month" },
+    ],
+    pipeline: ["Ticket", "LangGraph router", "RAG · Extract · Triage", "Re-rank", "Answer"],
+    stack: ["LangGraph", "FastAPI", "FAISS", "QLoRA", "MCP"],
+    github: "https://github.com/litheesh-v-rambabu/multi-agent-rag-platform",
+    demo: null,
+  },
+  {
+    name: "Agent Flight Recorder",
+    tag: "LLM evaluation",
+    problem: "When an LLM agent fails, teams can't see which step broke or tell whether a new version made things worse.",
+    solution: "Every LLM and tool call is recorded as a span. Failures are flagged with rules, an LLM judge and embedding clustering, then turned into regression tests behind a CI gate.",
+    impact: [
+      { metric: "~700", text: "agent runs traced across 120 tasks" },
+      { metric: "0.76", text: "precision on 100 labeled failures" },
+      { metric: "7 pts", text: "pass-rate drop that blocks a release" },
+    ],
+    pipeline: ["Agent run", "Span recorder", "Detect", "Cluster", "Regression test", "CI gate"],
+    stack: ["Python", "FastAPI", "SQLite", "HDBSCAN", "UMAP"],
+    github: "https://github.com/litheesh-v-rambabu/agent-flight-recorder",
+    demo: null,
+  },
+  {
+    name: "SmartSnow",
+    tag: "Reinforcement learning",
+    problem: "In a heavy storm, plow routes decide whether hospitals and arterial roads stay open, and greedy routing falls apart.",
+    solution: "Buffalo's real road network became a Gymnasium environment with NOAA-calibrated snowfall. Louvain clustering shrank the state 200×, and PPO, A2C, DQN and MaskablePPO agents trained for 10M steps.",
+    impact: [
+      { metric: "80% vs 0%", text: "critical arterials cleared in high snowfall, DQN vs greedy" },
+      { metric: "17×", text: "clearance gain from the reward redesign" },
+      { metric: "200×", text: "smaller state space" },
+    ],
+    pipeline: ["OSMnx roads", "Snowfall sim", "Louvain zones", "RL agents", "Plow routes"],
+    stack: ["Stable-Baselines3", "Gymnasium", "OSMnx", "PyTorch"],
+    github: "https://github.com/litheesh-v-rambabu/Smart_Snow",
+    demo: null,
+  },
+  {
+    name: "Enterprise GenAI RAG API",
+    tag: "RAG · Responsible AI",
+    problem: "Enterprise search has to find exact error codes and paraphrased questions alike, cite its sources, and keep personal data away from LLM providers.",
+    solution: "Hybrid BM25 + TF-IDF retrieval, token-aware chunking and grounded prompts, behind one API that works with OpenAI, Azure OpenAI or Gemini. PII is redacted before indexing and prompt-injection attempts are rejected.",
+    impact: [
+      { metric: "Cited", text: "answers with per-hit scores" },
+      { metric: "3 + 1", text: "LLM providers, plus an offline one for CI" },
+      { metric: "9", text: "offline tests run in CI on every push" },
+    ],
+    pipeline: ["Docs", "Redact PII", "Chunk", "BM25 + TF-IDF", "LLM", "Cited answer"],
+    stack: ["FastAPI", "LlamaIndex", "Docker", "pytest"],
+    github: "https://github.com/litheesh-v-rambabu/enterprise-genai-rag-api",
+    demo: null,
+  },
+];
+
+// Social proof strip. Add a `logo` (an imported image) to any entry to show
+// the logo in place of the name.
+export const proof = [
+  { name: "Origin Studios", note: "AI Engineering Intern" },
+  { name: "Isahghan Minds", note: "Software AI Engineer" },
+  { name: "ESI Software", note: "Software Engineer Intern" },
+  { name: "University at Buffalo", note: "M.S. in AI" },
+  { name: "VTU · KSIT", note: "B.E. in AI & ML" },
+];
+
+// Recognitions shown under the strip.
+export const recognitions = [
+  { title: "Published in IARJSET", note: "Decentralized e-Voting using Blockchain, 2024", link: "https://doi.org/10.17148/IARJSET.2024.11520" },
+  { title: "Oracle OCI Generative AI Professional", note: "Certified, July 2024", link: null },
+  { title: "Databricks Lakehouse Fundamentals", note: "Databricks University Alliance, 2024", link: null },
+];
 
 // Short bio shown on the home and About pages (one paragraph per entry).
 export const bio = [

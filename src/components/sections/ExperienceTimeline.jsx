@@ -15,7 +15,7 @@ const Role = ({ exp, index, compact }) => {
       {/* Node on the line */}
       <span
         className="absolute left-0 top-1 grid h-9 w-9 place-items-center overflow-hidden rounded-xl border border-white/10 sm:h-11 sm:w-11"
-        style={{ background: exp.iconBg || "#0b0d18" }}
+        style={{ background: exp.iconBg || "#131318" }}
       >
         {exp.icon ? (
           <img src={exp.icon} alt="" className="h-[70%] w-[70%] object-contain" loading="lazy" />

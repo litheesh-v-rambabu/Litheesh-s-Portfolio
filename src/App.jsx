@@ -7,6 +7,7 @@ import Footer from "./components/Footer";
 import Chatbot from "./components/Chatbot";
 import Background from "./components/ui/Background";
 import ScrollProgress from "./components/ui/ScrollProgress";
+import PageNav from "./components/ui/PageNav";
 import BackToTop from "./components/ui/BackToTop";
 import { CommandPaletteProvider } from "./components/ui/CommandPalette";
 import { projects } from "./constants";
@@ -47,6 +48,7 @@ const PageLayout = () => (
     <main id="main" className="relative">
       <Outlet />
     </main>
+    <PageNav />
     <Footer />
     <BackToTop />
     <Chatbot />
