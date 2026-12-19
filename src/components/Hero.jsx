@@ -11,7 +11,7 @@ const fade = (delay) => ({
 });
 
 // Home page intro, above the fold: name, role, one-sentence value, and the
-// main actions. Sits on the original site's purple wave artwork.
+// main actions. Sits on the original site's wave artwork, recolored to the accent.
 const Hero = () => (
   <section className="relative isolate flex min-h-[100svh] items-center pb-16 pt-28 sm:pt-32" aria-label="Introduction">
     <div
@@ -79,7 +79,7 @@ const Hero = () => (
         transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         className="mx-auto w-full max-w-[300px] sm:max-w-[340px]"
       >
-        <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-violet/20 to-surface shadow-[0_30px_70px_-35px_rgba(0,0,0,0.9)]">
+        <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-violet/15 to-surface shadow-[0_30px_70px_-35px_rgba(0,0,0,0.9)]">
           <img
             src="/profile.webp"
             width="900"

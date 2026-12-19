@@ -17,7 +17,7 @@ const Stars = () => {
   return (
     <group rotation={[0, 0, Math.PI / 4]}>
       <Points ref={ref} positions={sphere} stride={3} frustumCulled>
-        <PointMaterial transparent color="#f272c8" size={0.002} sizeAttenuation depthWrite={false} />
+        <PointMaterial transparent color="#c9c3ff" size={0.002} sizeAttenuation depthWrite={false} />
       </Points>
     </group>
   );

@@ -32,15 +32,15 @@ const MoonOrbSVG = ({ size = 60, isOpen = false }) => (
 
       {/* Orbit path gradient */}
       <linearGradient id="orbit-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%"   stopColor="#00cea8" stopOpacity="0.8" />
-        <stop offset="50%"  stopColor="#bf61ff" stopOpacity="0.5" />
-        <stop offset="100%" stopColor="#00cea8" stopOpacity="0.1" />
+        <stop offset="0%"   stopColor="#6a5ae0" stopOpacity="0.8" />
+        <stop offset="50%"  stopColor="#8b7cff" stopOpacity="0.5" />
+        <stop offset="100%" stopColor="#6a5ae0" stopOpacity="0.1" />
       </linearGradient>
 
       {/* Outer aura gradient */}
       <radialGradient id="aura-grad" cx="50%" cy="50%" r="50%">
-        <stop offset="60%"  stopColor="#00cea8" stopOpacity="0" />
-        <stop offset="100%" stopColor="#00cea8" stopOpacity="0.25" />
+        <stop offset="60%"  stopColor="#6a5ae0" stopOpacity="0" />
+        <stop offset="100%" stopColor="#6a5ae0" stopOpacity="0.25" />
       </radialGradient>
 
       {/* Soft blur for glow rings */}
@@ -53,14 +53,14 @@ const MoonOrbSVG = ({ size = 60, isOpen = false }) => (
     <circle cx="30" cy="30" r="29" fill="url(#aura-grad)" filter="url(#glow-blur)" />
 
     {/* ── Halo rings ── */}
-    <circle cx="30" cy="30" r="27.5" fill="none" stroke="#00cea8" strokeWidth="0.5" opacity="0.35" />
-    <circle cx="30" cy="30" r="24"   fill="none" stroke="#bf61ff" strokeWidth="0.4" opacity="0.2"  />
+    <circle cx="30" cy="30" r="27.5" fill="none" stroke="#6a5ae0" strokeWidth="0.5" opacity="0.35" />
+    <circle cx="30" cy="30" r="24"   fill="none" stroke="#8b7cff" strokeWidth="0.4" opacity="0.2"  />
 
     {/* ── Moon body ── */}
     <circle cx="30" cy="30" r="21" fill="url(#moon-body)" />
 
     {/* ── Night-side shadow (terminator / crescent) ── */}
-    <circle cx="38" cy="30" r="20" fill="#050816" opacity="0.42" />
+    <circle cx="38" cy="30" r="20" fill="#0a0a0f" opacity="0.42" />
 
     {/* ── Craters ── */}
     {/* Large crater */}
@@ -97,7 +97,7 @@ const MoonOrbSVG = ({ size = 60, isOpen = false }) => (
 
     {/* ── Orbiting dot — animated via SVG animateTransform ── */}
     <g transform="rotate(-28 30 30)">
-      <circle cx="58" cy="30" r="2.6" fill="#00cea8" opacity="0.9">
+      <circle cx="58" cy="30" r="2.6" fill="#6a5ae0" opacity="0.9">
         <animateTransform
           attributeName="transform"
           type="rotate"
@@ -112,7 +112,7 @@ const MoonOrbSVG = ({ size = 60, isOpen = false }) => (
     {/* ── Close "×" overlay when chat is open ── */}
     {isOpen && (
       <g>
-        <circle cx="30" cy="30" r="21" fill="#0d1226" opacity="0.55" />
+        <circle cx="30" cy="30" r="21" fill="#131318" opacity="0.55" />
         <line x1="23" y1="23" x2="37" y2="37" stroke="white" strokeWidth="2.8" strokeLinecap="round" opacity="0.85" />
         <line x1="37" y1="23" x2="23" y2="37" stroke="white" strokeWidth="2.8" strokeLinecap="round" opacity="0.85" />
       </g>
@@ -379,7 +379,7 @@ const TypingDots = () => (
         <motion.span
           key={i}
           className="w-1.5 h-1.5 rounded-full"
-          style={{ background: "#00cea8" }}
+          style={{ background: "#6a5ae0" }}
           animate={{ y: [0, -5, 0] }}
           transition={{ duration: 0.55, delay: i * 0.15, repeat: Infinity }}
         />
@@ -457,7 +457,7 @@ const Chatbot = () => {
                        w-[calc(100vw-2rem)] sm:w-[380px]
                        flex flex-col rounded-2xl overflow-hidden shadow-2xl"
             style={{
-              background: "linear-gradient(#0d1226, #0d1226) padding-box, linear-gradient(135deg, #00cea8, #bf61ff) border-box",
+              background: "linear-gradient(#131318, #131318) padding-box, linear-gradient(135deg, #6a5ae0, #8b7cff) border-box",
               border: "1px solid transparent",
               maxHeight: "min(560px, calc(100vh - 120px))",
             }}
@@ -516,7 +516,7 @@ const Chatbot = () => {
                     }`}
                     style={
                       msg.sender === "user"
-                        ? { background: "linear-gradient(135deg, #00cea8, #bf61ff)" }
+                        ? { background: "linear-gradient(135deg, #6a5ae0, #8b7cff)" }
                         : {
                             background: "rgba(255,255,255,0.06)",
                             border: "1px solid rgba(255,255,255,0.08)",
@@ -537,7 +537,7 @@ const Chatbot = () => {
                           style={{
                             background: "rgba(0,206,168,0.08)",
                             border: "1px solid rgba(0,206,168,0.25)",
-                            color: "#00cea8",
+                            color: "#6a5ae0",
                           }}
                         >
                           {chip}
@@ -571,7 +571,7 @@ const Chatbot = () => {
                 disabled={!input.trim() || isTyping}
                 whileTap={{ scale: 0.9 }}
                 className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-xl transition-opacity duration-200 disabled:opacity-30"
-                style={{ background: "linear-gradient(135deg, #00cea8, #bf61ff)" }}
+                style={{ background: "linear-gradient(135deg, #6a5ae0, #8b7cff)" }}
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
                   <path d="M2 21l21-9L2 3v7l15 2-15 2v7z" />

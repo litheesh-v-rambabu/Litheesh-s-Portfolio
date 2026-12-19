@@ -1,7 +1,7 @@
 // A small architecture diagram drawn from a list of steps, used in place of a
 // screenshot on project cards. Pure HTML/CSS, so it is sharp at any size.
 const PipelineDiagram = ({ steps = [] }) => (
-  <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#0b0920] px-5 py-6">
+  <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#0e0e14] px-5 py-6">
     <div
       aria-hidden
       className="absolute inset-0 opacity-[0.35]"
