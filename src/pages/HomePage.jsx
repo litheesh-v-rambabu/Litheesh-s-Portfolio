@@ -4,6 +4,7 @@ import HomeHeader from "../components/home/HomeHeader";
 import CaseStudyCard from "../components/home/CaseStudyCard";
 import ProofStrip from "../components/home/ProofStrip";
 import HomeContact from "../components/home/HomeContact";
+import Bit from "../components/home/Bit";
 import { Link } from "react-router-dom";
 import { IconArrowRight } from "../components/ui/Icons";
 import { showcase, projects } from "../constants";
@@ -91,6 +92,8 @@ const HomePage = () => (
     <section id="contact" className="container-x py-20 sm:py-28">
       <HomeContact />
     </section>
+
+    <Bit />
   </>
 );
 
