@@ -41,7 +41,7 @@ const Bit = () => {
   const [open, setOpen] = useState(false);
   const [msg, setMsg] = useState(null); // { steps, n, text, acts }
   const [section, setSection] = useState("top");
-  const [left, setLeft] = useState(true);
+  const [left, setLeft] = useState(false);
   const [below, setBelow] = useState(false);
 
   const thinking = msg && msg.n < msg.steps.length;

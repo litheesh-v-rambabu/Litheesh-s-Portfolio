@@ -182,7 +182,7 @@ body {
 }
 
 /* ── Bit, the home page pet ───────────────────────────────────────────────── */
-.bit { position: fixed; left: 16px; bottom: 84px; z-index: 40; width: 80px; height: 88px; touch-action: none; user-select: none; }
+.bit { position: fixed; right: 20px; bottom: 28px; z-index: 40; width: 80px; height: 88px; touch-action: none; user-select: none; }
 .bit-body { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: grab; border-radius: 22px; }
 .bit-body:active { cursor: grabbing; }
 .bit-body:focus-visible { outline: 2px solid #ffb020; outline-offset: 4px; }
@@ -221,8 +221,8 @@ body {
 .bit-acts button:first-child { border-color: #ffb020; background: rgba(255, 176, 32, 0.1); }
 .bit-acts button:hover, .bit-acts button:focus-visible { border-color: #ffb020; outline: none; }
 .bit-spot { outline: 2px solid #ffb020; outline-offset: 6px; border-radius: 18px; }
-.bit-back { position: fixed; left: 76px; bottom: 24px; z-index: 40; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 176, 32, 0.4); background: #131318; color: #f4f4f6; font-size: 14px; font-weight: 500; }
-@media (max-width: 640px) { .bit { width: 68px; height: 75px; left: 12px; bottom: 80px; } }
+.bit-back { position: fixed; right: 20px; bottom: 24px; z-index: 40; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 176, 32, 0.4); background: #131318; color: #f4f4f6; font-size: 14px; font-weight: 500; }
+@media (max-width: 640px) { .bit { width: 68px; height: 75px; right: 14px; bottom: 26px; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
