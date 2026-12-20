@@ -40,6 +40,10 @@ const ScrollManager = () => {
   return null;
 };
 
+// The home page has Bit, its own guide, so the chat assistant shows on the
+// other pages only.
+const SiteChat = () => (useLocation().pathname === "/" ? null : <Chatbot />);
+
 const PageLayout = () => (
   <CommandPaletteProvider>
     <Background />
@@ -51,7 +55,7 @@ const PageLayout = () => (
     <PageNav />
     <Footer />
     <BackToTop />
-    <Chatbot />
+    <SiteChat />
   </CommandPaletteProvider>
 );
 
