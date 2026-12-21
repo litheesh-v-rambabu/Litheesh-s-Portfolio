@@ -4,7 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import Chatbot from "./components/Chatbot";
+import Bit from "./components/home/Bit";
 import Background from "./components/ui/Background";
 import ScrollProgress from "./components/ui/ScrollProgress";
 import PageNav from "./components/ui/PageNav";
@@ -40,10 +40,6 @@ const ScrollManager = () => {
   return null;
 };
 
-// The home page has Bit, its own guide, so the chat assistant shows on the
-// other pages only.
-const SiteChat = () => (useLocation().pathname === "/" ? null : <Chatbot />);
-
 const PageLayout = () => (
   <CommandPaletteProvider>
     <Background />
@@ -55,7 +51,7 @@ const PageLayout = () => (
     <PageNav />
     <Footer />
     <BackToTop />
-    <SiteChat />
+    <Bit />
   </CommandPaletteProvider>
 );
 

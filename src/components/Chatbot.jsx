@@ -803,3 +803,4 @@ const Chatbot = () => {
 };
 
 export default Chatbot;
+export { findResponse, renderText };
