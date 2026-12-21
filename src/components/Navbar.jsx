@@ -36,10 +36,12 @@ const Navbar = () => {
         Skip to content
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4">
+        {/* Same width and side padding as the page, so the logo lines up with the content below */}
+        <div className="container-x">
         <nav
           aria-label="Main"
-          className={`mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl px-3 py-2 transition-all duration-300 sm:px-4 ${
+          className={`-mx-3 flex items-center justify-between gap-3 rounded-2xl px-3 py-2 transition-all duration-300 sm:-mx-4 sm:px-4 ${
             scrolled ? "glass shadow-card" : "border border-transparent"
           }`}
         >
@@ -113,6 +115,7 @@ const Navbar = () => {
             </button>
           </div>
         </nav>
+        </div>
       </header>
 
       {/* Mobile / tablet full-screen sheet */}

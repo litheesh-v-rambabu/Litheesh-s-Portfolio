@@ -45,8 +45,12 @@ body {
 
 /* ── Components ────────────────────────────────────────────────────────────── */
 @layer components {
+  /* Page width: grows with the screen up to 1536px, and the side padding
+     scales with the window (20px on phones, up to 72px on wide screens). */
   .container-x {
-    @apply w-full max-w-6xl mx-auto px-5 sm:px-8;
+    @apply w-full mx-auto;
+    max-width: 1536px;
+    padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
   }
 
   .glass {
