@@ -21,7 +21,8 @@ const PAGES = {
 };
 const STEP_MS = 260;
 const IDLE_MS = 20000;
-const EYE_Y = 46;
+const INK = "#e4e4e7"; // Bit's one colour
+const BG = "#0a0a0f";
 
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
@@ -64,7 +65,8 @@ const Bit = () => {
   const petRef = useRef(null);
   const walkRef = useRef(null);
   const rigRef = useRef(null);
-  const eyes = useRef([]);
+  const lookRef = useRef(null);
+  const lidRef = useRef(null);
   const run = useRef(0);
   const spot = useRef(null);
   const drag = useRef(null);
@@ -87,8 +89,8 @@ const Bit = () => {
 
   /* ---- face ---- */
   const face = useCallback((kind) => {
-    const tall = kind === "sleep" ? 2 : kind === "happy" ? 4 : 9;
-    eyes.current.forEach((e) => { if (e) { e.setAttribute("height", tall); e.setAttribute("y", EYE_Y - tall / 2); } });
+    const k = kind === "sleep" ? 0.12 : kind === "happy" ? 0.5 : 1;
+    lidRef.current?.setAttribute("transform", `translate(48 46) scale(1 ${k}) translate(-48 -46)`);
   }, []);
 
   const hop = useCallback(() => {
@@ -154,7 +156,7 @@ const Bit = () => {
   /* ---- what Bit can do ---- */
   const nap = useCallback(() => {
     close(); stopWalking(); napRef.current = true; setNapping(true); face("sleep");
-    eyes.current.forEach((e) => e?.removeAttribute("transform"));
+    lookRef.current?.removeAttribute("transform");
   }, [close, face]);
   const wake = useCallback(() => {
     if (!napRef.current) return;
@@ -226,7 +228,7 @@ const Bit = () => {
       if (napRef.current || !walkRef.current) return;
       const r = walkRef.current.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       const a = Math.atan2(e.clientY - cy, e.clientX - cx), d = Math.min(1, Math.hypot(e.clientX - cx, e.clientY - cy) / 300);
-      eyes.current.forEach((el) => el?.setAttribute("transform", `translate(${Math.cos(a) * 4 * d} ${Math.sin(a) * 2 * d})`));
+      lookRef.current?.setAttribute("transform", `translate(${Math.cos(a) * 5 * d} ${Math.sin(a) * 5 * d})`);
     };
     const poke = () => {
       clearTimeout(idle.current); wake();
@@ -400,51 +402,28 @@ const Bit = () => {
           </div>
         )}
         <button type="button" className="bit-body" aria-label="Bit, the site pet. Open its menu." onPointerDown={onDown} onPointerMove={onDrag} onPointerUp={onUp} onClick={onClick}>
-          <svg viewBox="0 0 96 104" aria-hidden="true">
-            <defs>
-              <radialGradient id="bitCore" cx="38%" cy="30%" r="75%">
-                <stop offset="0" stopColor="#3b3b4a" /><stop offset=".55" stopColor="#18181f" /><stop offset="1" stopColor="#0a0a0f" />
-              </radialGradient>
-              <radialGradient id="bitGlow" cx="50%" cy="50%" r="50%">
-                <stop offset=".55" stopColor="#ffb020" stopOpacity=".22" /><stop offset="1" stopColor="#ffb020" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            <ellipse className="bit-shadow" cx="48" cy="99" rx="16" ry="3" fill="#000" opacity=".45" />
+          <svg viewBox="0 0 96 96" aria-hidden="true">
+            <ellipse className="bit-shadow" cx="48" cy="91" rx="15" ry="2.8" fill="#000" opacity=".45" />
             <g ref={rigRef} className="bit-rig">
-              <circle className="bit-glow" cx="48" cy="46" r="38" fill="url(#bitGlow)" />
-              {/* orbit ring, back half */}
-              <g transform="rotate(-14 48 46)">
-                <path d="M10 46 A38 11 0 0 1 86 46" stroke="#ffb020" strokeOpacity=".35" strokeWidth="2" fill="none" />
+              {/* targeting ring */}
+              <g className="bit-spin">
+                <circle cx="48" cy="46" r="34" fill="none" stroke={INK} strokeWidth="2" strokeDasharray="14 6 3 6" />
               </g>
-              {/* antenna */}
-              <line x1="48" y1="21" x2="48" y2="10" stroke="#8b7cff" strokeWidth="2" strokeLinecap="round" />
-              <circle className="bit-bulb" cx="48" cy="8" r="3.2" fill="#8b7cff" />
-              {/* core */}
-              <circle cx="48" cy="46" r="26" fill="url(#bitCore)" stroke="#ffb020" strokeOpacity=".85" strokeWidth="1.6" />
-              <ellipse cx="39" cy="31" rx="9" ry="4.5" fill="#fff" opacity=".12" transform="rotate(-25 39 31)" />
-              <rect className="bit-visor" x="28" y="38" width="40" height="16" rx="8" fill="#050507" stroke="#ffb020" strokeOpacity=".35" strokeWidth=".8" />
-              <g className="bit-eyes">
-                <rect ref={(el) => (eyes.current[0] = el)} x="35" y="41.5" width="8" height="9" rx="4" fill="#ffb020" />
-                <rect ref={(el) => (eyes.current[1] = el)} x="53" y="41.5" width="8" height="9" rx="4" fill="#ffb020" />
+              <circle cx="48" cy="46" r="27" fill="none" stroke={INK} strokeOpacity=".3" strokeWidth="1" />
+              <path d="M48 8 V16 M48 76 V84 M10 46 H18 M78 46 H86" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+              {/* the eye */}
+              <circle cx="48" cy="46" r="22" fill={BG} stroke={INK} strokeOpacity=".5" strokeWidth="1.2" />
+              <g ref={lookRef}>
+                <g ref={lidRef} className="bit-iris">
+                  <circle cx="48" cy="46" r="12" fill={INK} />
+                  <circle cx="48" cy="46" r="5.5" fill={BG} />
+                  <circle cx="45.5" cy="43.5" r="1.8" fill={INK} />
+                </g>
               </g>
-              {/* orbit ring, front half, with a satellite */}
-              <g transform="rotate(-14 48 46)">
-                <path d="M10 46 A38 11 0 0 0 86 46" stroke="#ffb020" strokeWidth="2.2" fill="none" />
-                {reduced() ? (
-                  <circle className="bit-sat" cx="25" cy="54.5" r="2.8" fill="#fff7e0" />
-                ) : (
-                  <circle className="bit-sat" r="2.8" fill="#fff7e0">
-                    <animateMotion dur="3.2s" repeatCount="indefinite" path="M10 46 A38 11 0 1 0 86 46 A38 11 0 1 0 10 46" />
-                  </circle>
-                )}
-              </g>
-              {/* hover thruster */}
-              <path d="M42 71 H54 L51 76 H45 Z" fill="#2a2a33" stroke="#ffb020" strokeWidth="1.2" strokeLinejoin="round" />
-              <ellipse className="bit-flame" cx="48" cy="81" rx="4" ry="4" fill="#ffb020" />
             </g>
-            <g className="bit-zzz" fill="#a1a1aa" fontFamily="'Inter Tight', sans-serif" fontWeight="800">
-              <text x="76" y="20" fontSize="12">z</text>
-              <text x="83" y="10" fontSize="9">z</text>
+            <g className="bit-zzz" fill={INK} fillOpacity=".7" fontFamily="'Inter Tight', sans-serif" fontWeight="800">
+              <text x="74" y="18" fontSize="12">z</text>
+              <text x="81" y="8" fontSize="9">z</text>
             </g>
           </svg>
         </button>
