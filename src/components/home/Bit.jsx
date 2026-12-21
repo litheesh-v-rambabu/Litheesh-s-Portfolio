@@ -21,7 +21,8 @@ const PAGES = {
 };
 const STEP_MS = 260;
 const IDLE_MS = 20000;
-const INK = "#e4e4e7"; // Bit's one colour
+const INK = "#c9c3ff"; // star lavender, from the site's galaxy background
+const NEBULA = "#8b7cff";
 const BG = "#0a0a0f";
 
 const store = {
@@ -403,21 +404,42 @@ const Bit = () => {
         )}
         <button type="button" className="bit-body" aria-label="Bit, the site pet. Open its menu." onPointerDown={onDown} onPointerMove={onDrag} onPointerUp={onUp} onClick={onClick}>
           <svg viewBox="0 0 96 96" aria-hidden="true">
+            <defs>
+              <radialGradient id="bitNebula" cx="45%" cy="42%" r="60%">
+                <stop offset="0" stopColor="#ffffff" />
+                <stop offset=".35" stopColor={INK} />
+                <stop offset=".72" stopColor={NEBULA} />
+                <stop offset="1" stopColor="#3b2f99" />
+              </radialGradient>
+              <clipPath id="bitIrisClip"><circle cx="48" cy="46" r="12" /></clipPath>
+            </defs>
             <ellipse className="bit-shadow" cx="48" cy="91" rx="15" ry="2.8" fill="#000" opacity=".45" />
             <g ref={rigRef} className="bit-rig">
-              {/* targeting ring */}
+              {/* targeting ring with a few stars around it */}
               <g className="bit-spin">
                 <circle cx="48" cy="46" r="34" fill="none" stroke={INK} strokeWidth="2" strokeDasharray="14 6 3 6" />
               </g>
-              <circle cx="48" cy="46" r="27" fill="none" stroke={INK} strokeOpacity=".3" strokeWidth="1" />
+              <circle cx="48" cy="46" r="27" fill="none" stroke={NEBULA} strokeOpacity=".45" strokeWidth="1" />
               <path d="M48 8 V16 M48 76 V84 M10 46 H18 M78 46 H86" stroke={INK} strokeWidth="2" strokeLinecap="round" />
-              {/* the eye */}
-              <circle cx="48" cy="46" r="22" fill={BG} stroke={INK} strokeOpacity=".5" strokeWidth="1.2" />
+              <g fill="#ffffff">
+                <path className="bit-twinkle" d="M19 15 L19.8 17.2 L22 18 L19.8 18.8 L19 21 L18.2 18.8 L16 18 L18.2 17.2 Z" />
+                <path className="bit-twinkle bit-t2" d="M79 19.6 L79.8 21.2 L81.4 22 L79.8 22.8 L79 24.4 L78.2 22.8 L76.6 22 L78.2 21.2 Z" />
+                <path className="bit-twinkle bit-t3" d="M15 67.6 L15.8 69.2 L17.4 70 L15.8 70.8 L15 72.4 L14.2 70.8 L12.6 70 L14.2 69.2 Z" />
+                <path className="bit-twinkle bit-t4" d="M80 69 L80.8 71.2 L83 72 L80.8 72.8 L80 75 L79.2 72.8 L77 72 L79.2 71.2 Z" />
+              </g>
+              {/* the eye: a nebula iris around a black-hole pupil */}
+              <circle cx="48" cy="46" r="22" fill={BG} stroke={NEBULA} strokeOpacity=".6" strokeWidth="1.2" />
               <g ref={lookRef}>
                 <g ref={lidRef} className="bit-iris">
-                  <circle cx="48" cy="46" r="12" fill={INK} />
-                  <circle cx="48" cy="46" r="5.5" fill={BG} />
-                  <circle cx="45.5" cy="43.5" r="1.8" fill={INK} />
+                  <circle cx="48" cy="46" r="12" fill="url(#bitNebula)" />
+                  <g clipPath="url(#bitIrisClip)">
+                    <g className="bit-swirl" stroke="#ffffff" strokeOpacity=".45" strokeWidth="1.3" fill="none" strokeLinecap="round">
+                      <path d="M37 47 Q38 36 48 35" />
+                      <path d="M59 45 Q58 56 48 57" />
+                    </g>
+                  </g>
+                  <circle cx="48" cy="46" r="4.6" fill={BG} stroke={INK} strokeOpacity=".7" strokeWidth=".8" />
+                  <circle cx="45.2" cy="42.8" r="1.6" fill="#ffffff" />
                 </g>
               </g>
             </g>
