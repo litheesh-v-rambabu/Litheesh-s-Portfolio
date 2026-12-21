@@ -21,7 +21,7 @@ const PAGES = {
 };
 const STEP_MS = 260;
 const IDLE_MS = 20000;
-const INK = "#ffb020"; // amber, as in the AI eye design Litheesh picked
+const INK = "#67e8f9"; // cyan eye: stands out on the violet galaxy background
 const RING = "#8b7cff";
 const BG = "#0a0a0f";
 
@@ -404,20 +404,31 @@ const Bit = () => {
         )}
         <button type="button" className="bit-body" aria-label="Bit, the site pet. Open its menu." onPointerDown={onDown} onPointerMove={onDrag} onPointerUp={onUp} onClick={onClick}>
           <svg viewBox="0 0 96 96" aria-hidden="true">
+            <defs>
+              <linearGradient id="bitRing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#22d3ee" />
+                <stop offset="1" stopColor={RING} />
+              </linearGradient>
+              <radialGradient id="bitIris" cx="42%" cy="40%" r="62%">
+                <stop offset="0" stopColor="#ecfeff" />
+                <stop offset=".45" stopColor={INK} />
+                <stop offset="1" stopColor="#0891b2" />
+              </radialGradient>
+            </defs>
             <ellipse className="bit-shadow" cx="48" cy="91" rx="15" ry="2.8" fill="#000" opacity=".45" />
             <g ref={rigRef} className="bit-rig">
               {/* targeting ring */}
               <g className="bit-spin">
-                <circle cx="48" cy="46" r="34" fill="none" stroke={INK} strokeWidth="2" strokeDasharray="14 6 3 6" />
+                <circle cx="48" cy="46" r="34" fill="none" stroke="url(#bitRing)" strokeWidth="2" strokeDasharray="14 6 3 6" />
               </g>
               <circle cx="48" cy="46" r="27" fill="none" stroke={RING} strokeOpacity=".5" strokeWidth="1" />
-              <path d="M48 8 V16 M48 76 V84 M10 46 H18 M78 46 H86" stroke={INK} strokeWidth="2" strokeLinecap="round" />
+              <path d="M48 8 V16 M48 76 V84 M10 46 H18 M78 46 H86" stroke="url(#bitRing)" strokeWidth="2" strokeLinecap="round" />
               {/* the eye */}
-              <circle cx="48" cy="46" r="22" fill={BG} stroke={INK} strokeOpacity=".6" strokeWidth="1.2" />
+              <circle cx="48" cy="46" r="22" fill={BG} stroke={INK} strokeOpacity=".45" strokeWidth="1.2" />
               <g ref={lookRef}>
                 <g ref={lidRef} className="bit-iris">
-                  <circle cx="48" cy="46" r="12" fill={INK} />
-                  <circle cx="48" cy="46" r="7" fill="#6a3d00" />
+                  <circle cx="48" cy="46" r="12" fill="url(#bitIris)" />
+                  <circle cx="48" cy="46" r="7" fill="#164e63" />
                   <circle cx="48" cy="46" r="3.4" fill={BG} />
                   <circle cx="44" cy="42" r="2.2" fill="#ffffff" opacity=".85" />
                 </g>
