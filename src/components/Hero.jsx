@@ -24,7 +24,7 @@ const Hero = () => (
       }}
     />
 
-    <div className="container-x grid w-full items-center gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+    <div className="container-x grid w-full items-center gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16 xl:gap-24">
       <div>
         <motion.p {...fade(0.05)} className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.06] px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.12em] text-emerald-300">
           <span className="h-2 w-2 rounded-full bg-emerald-400" />
@@ -33,7 +33,7 @@ const Hero = () => (
 
         <motion.h1
           {...fade(0.1)}
-          className="mt-7 font-display text-[44px] font-extrabold uppercase leading-[0.92] tracking-[-0.04em] text-white sm:text-[60px] lg:text-[68px]"
+          className="mt-7 font-display text-[44px] font-extrabold uppercase leading-[0.92] tracking-[-0.04em] text-white sm:text-[60px] lg:text-[68px] 2xl:text-[80px]"
         >
           {profile.name}
         </motion.h1>
@@ -77,7 +77,7 @@ const Hero = () => (
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto w-full max-w-[300px] sm:max-w-[340px]"
+        className="mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:mr-0 xl:max-w-[380px] 2xl:max-w-[420px]"
       >
         <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-violet/15 to-surface shadow-[0_30px_70px_-35px_rgba(0,0,0,0.9)]">
           <img
