@@ -91,7 +91,6 @@ const HomePage = () => (
     <section id="contact" className="container-x py-20 sm:py-28">
       <HomeContact />
     </section>
-
   </>
 );
 
