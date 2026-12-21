@@ -186,7 +186,7 @@ body {
 .bit-walker { position: absolute; inset: 0; }
 .bit-body { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: grab; border-radius: 24px; }
 .bit-body:active { cursor: grabbing; }
-.bit-body:focus-visible { outline: 2px solid #67e8f9; outline-offset: 4px; }
+.bit-body:focus-visible { outline: 2px solid #ffb020; outline-offset: 4px; }
 .bit-body svg { width: 100%; height: 100%; overflow: visible; transition: transform 0.35s ease; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45)); }
 .bit-walker.to-left .bit-body svg { transform: rotate(-8deg); }
 .bit-walker.to-right .bit-body svg { transform: rotate(8deg); }
@@ -200,12 +200,8 @@ body {
 @keyframes bit-spin { to { transform: rotate(360deg); } }
 .bit-walker.is-thinking .bit-spin { animation-duration: 1.6s; }
 .bit-walker.is-napping .bit-spin { animation-play-state: paused; opacity: 0.5; }
-.bit-iris { filter: drop-shadow(0 0 4px rgba(139, 124, 255, 0.75)); transition: transform 0.12s ease; }
-.bit-answer .rounded-full { background: #67e8f9 !important; }
-.bit-swirl { animation: bit-spin 12s linear infinite; transform-box: view-box; transform-origin: 48px 46px; }
-.bit-twinkle { animation: bit-twinkle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.bit-t2 { animation-delay: 0.7s; } .bit-t3 { animation-delay: 1.3s; } .bit-t4 { animation-delay: 1.9s; }
-@keyframes bit-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.15); } }
+.bit-iris { filter: drop-shadow(0 0 5px rgba(255, 176, 32, 0.8)); transition: transform 0.12s ease; }
+.bit-answer .rounded-full { background: #ffb020 !important; }
 .bit-zzz { opacity: 0; }
 .bit-walker.is-napping .bit-zzz { opacity: 1; }
 .bit-walker.is-napping .bit-zzz text { animation: bit-z 2.4s ease-in-out infinite; }
@@ -213,9 +209,9 @@ body {
 .bit-walker.is-napping .bit-rig, .bit-walker.is-napping .bit-shadow { animation-duration: 5s; }
 @keyframes bit-z { 0% { opacity: 0; transform: translate(0, 0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(8px, -14px); } }
 .bit-status { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 4px); white-space: nowrap; pointer-events: none; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.09); background: rgba(19, 19, 24, 0.92); padding: 5px 9px; font: 500 10.5px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #a1a1aa; }
-.bit-status i { display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #67e8f9; vertical-align: 1px; }
+.bit-status i { display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #ffb020; vertical-align: 1px; }
 .bit-walker.is-napping .bit-status i { background: #71717a; }
-.bit-bubble { position: absolute; bottom: calc(100% + 12px); right: 0; display: flex; flex-direction: column; width: min(340px, calc(100vw - 32px)); max-height: min(70vh, 540px); overflow-y: auto; overscroll-behavior: contain; border-radius: 20px; border: 1px solid rgba(103, 232, 249, 0.35); background: #131318; padding: 16px; color: #f4f4f6; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8); animation: bit-pop 0.18s ease-out; cursor: auto; }
+.bit-bubble { position: absolute; bottom: calc(100% + 12px); right: 0; display: flex; flex-direction: column; width: min(340px, calc(100vw - 32px)); max-height: min(70vh, 540px); overflow-y: auto; overscroll-behavior: contain; border-radius: 20px; border: 1px solid rgba(255, 176, 32, 0.35); background: #131318; padding: 16px; color: #f4f4f6; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8); animation: bit-pop 0.18s ease-out; cursor: auto; }
 .bit-bubble.is-left { right: auto; left: 0; }
 .bit-bubble.is-below { bottom: auto; top: calc(100% + 30px); }
 @keyframes bit-pop { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
@@ -223,24 +219,24 @@ body {
 .bit-who b { font-family: "Inter Tight", Inter, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; }
 .bit-who button { width: 32px; height: 32px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); color: #a1a1aa; font-size: 14px; }
 .bit-who button:hover { color: #fff; }
-.bit-steps { margin-bottom: 10px; border-radius: 14px; border: 1px solid rgba(103, 232, 249, 0.18); background: rgba(103, 232, 249, 0.05); padding: 8px 12px; font: 12px/1.9 "JetBrains Mono", ui-monospace, monospace; color: #67e8f9; }
+.bit-steps { margin-bottom: 10px; border-radius: 14px; border: 1px solid rgba(255, 176, 32, 0.18); background: rgba(255, 176, 32, 0.05); padding: 8px 12px; font: 12px/1.9 "JetBrains Mono", ui-monospace, monospace; color: #ffb020; }
 .bit-steps div { display: flex; gap: 10px; }
-.bit-steps em { width: 12px; flex-shrink: 0; font-style: normal; text-align: center; color: #67e8f9; }
+.bit-steps em { width: 12px; flex-shrink: 0; font-style: normal; text-align: center; color: #ffb020; }
 .bit-steps .is-wait { color: #71717a; }
 .bit-say { margin: 0; font-size: 15px; line-height: 1.55; }
 .bit-say b, .bit-say strong { color: #fff; }
-.bit-answer { font-size: 14px; color: #67e8f9; }
+.bit-answer { font-size: 14px; color: #ffb020; }
 .bit-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .bit-acts button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.03); font-size: 14px; font-weight: 500; color: #f4f4f6; }
-.bit-acts button:first-child { border-color: #67e8f9; background: rgba(103, 232, 249, 0.1); }
-.bit-acts button:hover, .bit-acts button:focus-visible { border-color: #67e8f9; outline: none; }
+.bit-acts button:first-child { border-color: #ffb020; background: rgba(255, 176, 32, 0.1); }
+.bit-acts button:hover, .bit-acts button:focus-visible { border-color: #ffb020; outline: none; }
 .bit-ask { display: flex; gap: 8px; margin-top: 12px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1); background: #0a0a0f; padding: 4px 4px 4px 12px; }
-.bit-ask:focus-within { border-color: rgba(103, 232, 249, 0.5); }
+.bit-ask:focus-within { border-color: rgba(255, 176, 32, 0.5); }
 .bit-ask input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: #fff; font-size: 16px; }
 .bit-ask input::placeholder { color: #71717a; }
-.bit-ask button { width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: #67e8f9; color: #0a0a0f; font-size: 18px; font-weight: 600; }
-.bit-spot { outline: 2px solid #67e8f9; outline-offset: 6px; border-radius: 18px; }
-.bit-back { position: fixed; right: 20px; bottom: 24px; z-index: 40; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(103, 232, 249, 0.4); background: #131318; color: #f4f4f6; font-size: 14px; font-weight: 500; }
+.bit-ask button { width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: #ffb020; color: #131318; font-size: 18px; font-weight: 600; }
+.bit-spot { outline: 2px solid #ffb020; outline-offset: 6px; border-radius: 18px; }
+.bit-back { position: fixed; right: 20px; bottom: 24px; z-index: 40; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 176, 32, 0.4); background: #131318; color: #f4f4f6; font-size: 14px; font-weight: 500; }
 @media (max-width: 640px) { .bit { width: 70px; height: 70px; right: 12px; bottom: 30px; } .bit-bubble { max-height: 62vh; } }
 
 @media (prefers-reduced-motion: reduce) {
