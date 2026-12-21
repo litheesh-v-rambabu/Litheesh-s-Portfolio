@@ -4,7 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import Chatbot from "./components/Chatbot";
+import Bit from "./components/home/Bit";
 import Background from "./components/ui/Background";
 import ScrollProgress from "./components/ui/ScrollProgress";
 import PageNav from "./components/ui/PageNav";
@@ -51,7 +51,7 @@ const PageLayout = () => (
     <PageNav />
     <Footer />
     <BackToTop />
-    <Chatbot />
+    <Bit />
   </CommandPaletteProvider>
 );
 

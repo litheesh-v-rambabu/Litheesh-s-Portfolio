@@ -152,7 +152,7 @@ const intents = [
   /* ── Experience / Work ── */
   {
     topic: "Work experience",
-    tags: ["experience", "work", "job", "career", "employment", "worked", "working", "company", "professional", "internship", "intern", "origin", "ganson", "isahghan", "esi", "coincent", "freelance", "engineer", "position"],
+    tags: ["years of experience", "how many years", "how long has", "experience", "work", "job", "career", "employment", "worked", "working", "company", "professional", "internship", "intern", "origin", "ganson", "isahghan", "esi", "coincent", "freelance", "engineer", "position"],
     response: `**Work experience**
 
 **AI Engineering Intern, Origin Studios**
@@ -463,7 +463,7 @@ function findResponse(input) {
     }
   }
 
-  return bestScore > 0 ? bestIntent : FALLBACK;
+  return bestScore > 0 ? { ...bestIntent, score: bestScore } : FALLBACK;
 }
 
 // ── Simple markdown renderer (handles **bold** and \n) ────────────────────────
@@ -803,3 +803,4 @@ const Chatbot = () => {
 };
 
 export default Chatbot;
+export { findResponse, renderText, intents };
