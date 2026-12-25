@@ -174,3 +174,5 @@ src/constants/index.js
 ## License
 
 This project is for personal portfolio use. Feel free to use it as a reference or template — attribution appreciated but not required.
+
+Last updated: December 2026.
